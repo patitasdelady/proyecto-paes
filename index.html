@@ -1190,21 +1190,19 @@
     /* Fixed Floating Bottom Bar */
     .quiz-bottom-bar {
       position: fixed;
-      bottom: var(--space-md);
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 2rem);
-      max-width: 820px;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
       z-index: 30;
       background: var(--surface-hud-opaque);
-      border: 3px solid var(--outline-dark);
-      box-shadow: var(--pixel-bevel), var(--pixel-shadow);
-      border-radius: var(--rounded-lg);
-      padding: 0.65rem 1rem;
+      border-top: 3px solid var(--outline-dark);
+      box-shadow: 0 -6px 18px rgba(45, 29, 43, 0.14);
+      padding: 0.75rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-sm);
+      gap: var(--space-md);
     }
 
     .bottom-bar-center {
