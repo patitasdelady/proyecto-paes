@@ -3033,7 +3033,12 @@
             <button type="button" id="tab-exp-online" class="auth-tab-btn is-active">100% Online (Todo Chile)</button>
             <button type="button" id="tab-exp-region" class="auth-tab-btn">Presencial por región y comuna</button>
           </div>
-          <div id="explore-grid" class="explore-grid"></div>
+          <div class="explore-carousel">
+            <button type="button" id="btn-exp-prev" class="dim-arrow-btn" aria-label="Opción anterior">◀</button>
+            <div id="explore-grid"></div>
+            <button type="button" id="btn-exp-next" class="dim-arrow-btn" aria-label="Siguiente opción">▶</button>
+          </div>
+          <div id="explore-counter" class="explore-counter"></div>
         </section>
 
         <!-- Botones de acción y guardado en Supabase -->
