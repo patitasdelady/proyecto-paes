@@ -2639,6 +2639,49 @@
     </main>
   </div>
 
+  <!-- Modal de Acceso (Opcional: Sin correo o Correo + contraseña) -->
+  <div id="auth-modal" class="auth-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="pixel-panel auth-modal-card">
+      <div class="auth-modal-header">
+        <h2 id="auth-modal-title" class="auth-modal-title">Guardar tu progreso</h2>
+        <button type="button" id="btn-close-auth" class="pixel-btn pixel-btn-secondary" style="min-height: 36px; padding: 0.25rem 0.65rem;">✕</button>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" id="tab-anon" class="auth-tab-btn is-active">Sin datos (Rápido)</button>
+        <button type="button" id="tab-email" class="auth-tab-btn">Correo y clave</button>
+      </div>
+
+      <div id="panel-anon" style="display: grid; gap: var(--space-sm);">
+        <div class="auth-field">
+          <label for="anon-nickname">Apodo opcional (solo para ti)</label>
+          <input id="anon-nickname" type="text" maxlength="30" placeholder="Ej. Vale, Mati, etc.">
+        </div>
+        <div class="auth-note-box">
+          No pide correo ni contraseña. Eso sí: si cierras sesión, borras el historial del navegador o cambias de celular, no podrás recuperar estos resultados.
+        </div>
+        <button type="button" id="btn-submit-anon" class="pixel-btn pixel-btn-primary">Continuar sin correo</button>
+      </div>
+
+      <div id="panel-email" style="display: none; gap: var(--space-sm);">
+        <div class="auth-field">
+          <label for="auth-email">Correo electrónico</label>
+          <input id="auth-email" type="email" autocomplete="email" placeholder="tu@correo.cl">
+        </div>
+        <div class="auth-field">
+          <label for="auth-password">Contraseña (mín. 6 caracteres)</label>
+          <input id="auth-password" type="password" autocomplete="current-password" placeholder="••••••">
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm);">
+          <button type="button" id="btn-submit-signin" class="pixel-btn pixel-btn-primary">Entrar</button>
+          <button type="button" id="btn-submit-signup" class="pixel-btn pixel-btn-pink">Crear cuenta</button>
+        </div>
+      </div>
+
+      <div id="auth-msg" class="auth-msg" aria-live="polite"></div>
+    </div>
+  </div>
+  
   <api-shim></api-shim>
 
   <script>
