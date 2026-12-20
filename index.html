@@ -2533,6 +2533,21 @@
             <div id="copy-feedback-msg" class="copy-feedback-msg" aria-live="polite"></div>
           </div>
 
+                    <!-- Historial guardado en Supabase -->
+          <section id="history-section" class="pixel-panel history-section reveal-on-scroll" style="display: none;" aria-labelledby="history-heading">
+            <div class="section-header-block" style="margin-bottom: 0;">
+              <h2 id="history-heading" class="section-title">Tu historial guardado</h2>
+              <p id="history-subtitle" class="section-subtitle">Compara tus chequeos por fecha para ver cómo mejora tu método.</p>
+            </div>
+            <div id="history-upgrade-banner" class="auth-note-box" style="display: none;">
+              Estás en modo rápido sin correo: si cierras sesión, borras los datos del navegador o cambias de dispositivo perderás este historial.
+              <button type="button" id="btn-upgrade-anon" class="pixel-btn pixel-btn-secondary" style="min-height: 34px; padding: 0.3rem 0.7rem; font-size: 0.8rem; margin-left: 8px;">
+                Vincular un correo
+              </button>
+            </div>
+            <div id="history-list" class="history-list"></div>
+          </section>
+          
           <!-- Preguntas Frecuentes (FAQ) -->
           <section class="pixel-panel faq-section reveal-on-scroll" aria-labelledby="faq-heading">
             <div class="section-header-block" style="margin-bottom: 0;">
