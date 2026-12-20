@@ -4824,7 +4824,7 @@ class="explore-grid" ni </section> borrado):
     {
       id: 'vb1',
       name: 'Tus intereses',
-      subtitle: 'Lo que te despierta curiosidad. Si no lo sabes aún, elige la opción abierta.',
+      subtitle: 'Lo que te despierta <strong>curiosidad</strong>. Si no lo sabes aún, elige la opción abierta.',
       questions: [
         {
           id: 'v1', type: 'hotbar',
@@ -5061,7 +5061,7 @@ class="explore-grid" ni </section> borrado):
 
     document.getElementById('voc-block-kicker').textContent = `Bloque ${vocState.block + 1} de 4`;
     document.getElementById('voc-block-title').textContent = block.name;
-    document.getElementById('voc-block-subtitle').textContent = block.subtitle;
+    document.getElementById('voc-block-subtitle').innerHTML = block.subtitle;
     document.getElementById('voc-inline-error')?.classList.remove('is-visible');
 
     card.classList.remove('anim-enter-next', 'anim-enter-prev');
@@ -5087,7 +5087,7 @@ class="explore-grid" ni </section> borrado):
 
       const hasNeutral = q.options.length === 5 && q.type !== 'rows';
       const mainOpts = hasNeutral ? q.options.slice(0, 4) : q.options;
-      const neutralOpt = hasNeutral ? q.options[12] : null;
+      const neutralOpt = hasNeutral ? q.options[4] : null;
       let neutralBtn = null;
 
       function selectVocOption(idx) {
@@ -5281,8 +5281,8 @@ class="explore-grid" ni </section> borrado):
       if (!opt || opt.riasec === 'N') neutralCount++;
       else if (scores[opt.riasec] !== undefined) scores[opt.riasec] += 25;
     }));
-    const sorted = Object.entries(scores).sort((a, b) => b[4] - a[4]);
-    const maxScore = sorted[4];
+    const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+    const maxScore = sorted[0][1];
     const isExploring = neutralCount >= 4 || maxScore <= 25;
     const getLabel = (qId) => {
       const idx = vocState.answers[qId];
@@ -5294,7 +5294,7 @@ class="explore-grid" ni </section> borrado):
     };
     return {
       scores, sorted, isExploring,
-      topCode: sorted.slice(0, 3).map(x => x).join(''),
+      topCode: sorted.slice(0, 3).map(x => x[0]).join(''),
       prefs: { time: getLabel('v11'), route: getLabel('v12'), modality: getLabel('v13'), funding: getLabel('v14'), paes: getLabel('v15') }
     };
   }
@@ -5320,10 +5320,11 @@ class="explore-grid" ni </section> borrado):
 
   function renderVocResults() {
     const res = computeVocational();
-    const top1 = res.sorted;
-    const top2 = res.sorted[4];
-    document.getElementById('voc-kpi-top1').textContent = res.isExploring ? 'Por explorar' : RIASEC_META[top1].name.split(' (');
-    document.getElementById('voc-kpi-top2').textContent = res.isExploring ? 'Sin apuro' : RIASEC_META[top2].name.split(' (');
+    const top1 = res.sorted[0][0];
+    const top2 = res.sorted[1][0];
+    const top3 = res.sorted[2][0];
+    document.getElementById('voc-kpi-top1').textContent = res.isExploring ? 'Por explorar' : RIASEC_META[top1].name.split(' (')[0];
+    document.getElementById('voc-kpi-top2').textContent = res.isExploring ? 'Sin apuro' : RIASEC_META[top2].name.split(' (')[0];
     document.getElementById('voc-kpi-mode').textContent = res.isExploring ? 'Exploración activa' : `Perfil ${res.topCode}`;
 
     document.getElementById('voc-bajada').innerHTML = res.isExploring
@@ -5338,7 +5339,7 @@ class="explore-grid" ni </section> borrado):
       </div>
     `).join('');
 
-    const keysToShow = res.isExploring ? ['R', 'I', 'A', 'S'] : [top1, top2, res.sorted[13]];
+    const keysToShow = res.isExploring ? ['R', 'I', 'A', 'S'] : [top1, top2, top3];
     document.getElementById('voc-routes-subtitle').textContent = res.isExploring
       ? 'Como estás en etapa de exploración, elige 3 a 5 alternativas para investigar sus mallas reales:'
       : `Familias vinculadas a tus áreas más altas (${res.prefs.time || 'todas las duraciones'}):`;
@@ -5436,7 +5437,7 @@ class="explore-grid" ni </section> borrado):
         const err = document.getElementById('voc-inline-error');
         if (err) { err.textContent = `Te falta responder ${missing.length} pregunta${missing.length > 1 ? 's' : ''} para continuar.`; err.classList.add('is-visible'); }
         missing.forEach(q => document.getElementById(`vq-item-${q.id}`)?.classList.add('needs-attention'));
-        document.getElementById(`vq-item-${missing.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        document.getElementById(`vq-item-${missing[0].id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
       if (vocState.block < 3) { vocState.block++; renderVocBlock('next'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
