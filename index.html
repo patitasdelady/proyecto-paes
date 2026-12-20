@@ -5190,17 +5190,17 @@
   };
 
   const EXPLORE_ONLINE = [
-    { badge: 'U. de Chile · Online', title: 'UAbierta — Cursos gratuitos', desc: 'Cursos <strong>100% online</strong>, <em>asincrónicos</em> y sin requisitos previos en ciencia, salud mental, artes y sociedad.', url: 'https://www.uabierta.uchile.cl/' },
-    { badge: 'USM · 3° y 4° medio', title: 'Aprende USM', desc: 'Cursos <strong>gratuitos online</strong> de nivelación científica y preparación para estudiantes de todo Chile.', url: 'https://aprende.usm.cl/' },
-    { badge: 'SENCE · Desde 16 años', title: 'Cursos en Línea (eClass / SENCE)', desc: 'Rutas <strong>online gratuitas</strong> de <em>inglés y habilidades digitales</em> (algunas líneas piden +18 años y ClaveÚnica).', url: 'https://sence.gob.cl/node/13900' },
-    { badge: 'BiblioRedes · Todo Chile', title: 'Cursos virtuales y lenguas originarias', desc: 'Cursos gratuitos <em>asincrónicos</em> (ofimática, inclusión y lengua <strong>Rapa Nui</strong>).', url: 'https://www.patrimoniocultural.gob.cl/noticias/abren-inscripciones-para-cursos-en-linea-de-biblioredes' }
+    { badge: 'U. de Chile · Online', icon: 'book', title: 'UAbierta — Cursos gratuitos', desc: 'Cursos <strong>100% online</strong>, <em>asincrónicos</em> y sin requisitos previos en ciencia, salud mental, artes y sociedad.', url: 'https://www.uabierta.uchile.cl/' },
+    { badge: 'USM · 3° y 4° medio', icon: 'abacus', title: 'Aprende USM', desc: 'Cursos <strong>gratuitos online</strong> de nivelación científica y preparación para estudiantes de todo Chile.', url: 'https://aprende.usm.cl/' },
+    { badge: 'SENCE · Desde 16 años', icon: 'rocket', title: 'Cursos en Línea (eClass / SENCE)', desc: 'Rutas <strong>online gratuitas</strong> de <em>inglés y habilidades digitales</em> (algunas líneas piden +18 años y ClaveÚnica).', url: 'https://sence.gob.cl/node/13900' },
+    { badge: 'BiblioRedes · Todo Chile', icon: 'spark', title: 'Cursos virtuales y lenguas originarias', desc: 'Cursos gratuitos <em>asincrónicos</em> (ofimática, inclusión y lengua <strong>Rapa Nui</strong>).', url: 'https://www.patrimoniocultural.gob.cl/noticias/abren-inscripciones-para-cursos-en-linea-de-biblioredes' }
   ];
 
   const EXPLORE_REGIONS = [
-    { badge: '16 Centros · Arica a Porvenir', title: 'Cecrea (Ministerio de las Culturas)', desc: 'Laboratorios <strong>presenciales gratuitos</strong> de circo, teatro, cocina, podcast, ciencia y artes (7 a 19 años).', url: 'https://cecrea.cultura.gob.cl/actividades/' },
-    { badge: 'Todo Chile · Municipios', title: 'IND — Talleres deportivos gratuitos', desc: 'Actividades físicas y deportivas <strong>gratuitas</strong> por región y comuna (incluye Parque Estadio Nacional y <em>Chile se Mueve</em>).', url: 'https://ind.cl/actividades-deportivas-gratuitas/' },
-    { badge: 'Por región y comuna', title: 'SENCE — Buscador Elige Tu Curso', desc: 'Filtra cursos gratuitos <strong>presenciales u online</strong> en tu comuna: idiomas, gastronomía, artesanía e informática.', url: 'https://eligetucurso.sence.cl/' },
-    { badge: 'Santiago + Regiones', title: 'EdV U. de Chile / PACE / Preu RM', desc: '<strong>EdV</strong> (presencial en Santiago y online en regiones), <strong>PACE</strong> en liceos públicos del país y <strong>Preuniversitarios en Red</strong> en los 52 municipios RM.', url: 'https://www.edv.uchile.cl/cursos/' }
+    { badge: '16 Centros · Arica a Porvenir', icon: 'marker', title: 'Cecrea (Ministerio de las Culturas)', desc: 'Laboratorios <strong>presenciales gratuitos</strong> de circo, teatro, cocina, podcast, ciencia y artes (7 a 19 años).', url: 'https://cecrea.cultura.gob.cl/actividades/' },
+    { badge: 'Todo Chile · Municipios', icon: 'mountain', title: 'IND — Talleres deportivos gratuitos', desc: 'Actividades físicas y deportivas <strong>gratuitas</strong> por región y comuna (incluye Parque Estadio Nacional y <em>Chile se Mueve</em>).', url: 'https://ind.cl/actividades-deportivas-gratuitas/' },
+    { badge: 'Por región y comuna', icon: 'magnify', title: 'SENCE — Buscador Elige Tu Curso', desc: 'Filtra cursos gratuitos <strong>presenciales u online</strong> en tu comuna: idiomas, gastronomía, artesanía e informática.', url: 'https://eligetucurso.sence.cl/' },
+    { badge: 'Santiago + Regiones', icon: 'compass', title: 'EdV U. de Chile / PACE / Preu RM', desc: '<strong>EdV</strong> (presencial en Santiago y online en regiones), <strong>PACE</strong> en liceos públicos del país y <strong>Preuniversitarios en Red</strong> en los 52 municipios RM.', url: 'https://www.edv.uchile.cl/cursos/' }
   ];
 
   const vocState = { block: 0, answers: {}, exploreTab: 'online', exploreIdx: 0 };
@@ -5248,7 +5248,7 @@
 
       const hasNeutral = q.options.length === 5 && q.type !== 'rows';
       const mainOpts = hasNeutral ? q.options.slice(0, 4) : q.options;
-      const neutralOpt = hasNeutral ? q.options[4] : null;
+      const neutralOpt = hasNeutral ? q.options : null;
       let neutralBtn = null;
 
       function selectVocOption(idx) {
@@ -5442,8 +5442,8 @@
       if (!opt || opt.riasec === 'N') neutralCount++;
       else if (scores[opt.riasec] !== undefined) scores[opt.riasec] += 25;
     }));
-    const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
-    const maxScore = sorted[0][1];
+    const sorted = Object.entries(scores).sort((a, b) => b - a);
+    const maxScore = sorted;
     const isExploring = neutralCount >= 4 || maxScore <= 25;
     const getLabel = (qId) => {
       const idx = vocState.answers[qId];
@@ -5455,7 +5455,7 @@
     };
     return {
       scores, sorted, isExploring,
-      topCode: sorted.slice(0, 3).map(x => x[0]).join(''),
+      topCode: sorted.slice(0, 3).map(x => x).join(''),
       prefs: { time: getLabel('v11'), route: getLabel('v12'), modality: getLabel('v13'), funding: getLabel('v14'), paes: getLabel('v15') }
     };
   }
@@ -5468,10 +5468,16 @@
     const idx = ((vocState.exploreIdx % list.length) + list.length) % list.length;
     vocState.exploreIdx = idx;
     const c = list[idx];
+    const iconHtml = PIXEL_ICONS[c.icon] || PIXEL_ICONS.spark;
     grid.innerHTML = `
       <article class="explore-card">
-        <span class="other-test-badge">${c.badge}</span>
-        <h3 class="plan-card-title">${c.title}</h3>
+        <div class="explore-card-top">
+          <div class="explore-card-art" aria-hidden="true">${iconHtml}</div>
+          <div>
+            <span class="other-test-badge">${c.badge}</span>
+            <h3 class="plan-card-title" style="margin-top: 6px;">${c.title}</h3>
+          </div>
+        </div>
         <p class="plan-card-body">${c.desc}</p>
         <a class="voc-link-btn" href="${c.url}" target="_blank" rel="noopener noreferrer" style="margin-top: auto;">Ir al sitio oficial</a>
       </article>
