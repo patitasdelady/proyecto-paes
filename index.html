@@ -2443,99 +2443,87 @@
       <!-- ====================================================
            PANTALLA 1: PORTADA
            ==================================================== -->
-      <section id="screen-cover" class="screen is-active" aria-labelledby="cover-title">
-        <div class="cover-layout">
-          <div class="pixel-panel cover-hero-card">
+    <!-- ====================================================
+         PANTALLA 1: PORTADA
+         ==================================================== -->
+    <section id="screen-cover" class="screen is-active" aria-labelledby="cover-title">
+      <div class="cover-layout">
+        <!-- Cuadro 1: Método de estudio -->
+        <div class="pixel-panel cover-hero-card">
+          <div>
             <h1 id="cover-title" class="cover-headline">Sácale el jugo a tus horas de estudio</h1>
             <p class="cover-subtitle">
               En <strong>3 minutos</strong> descubre <em>qué hábito te está frenando</em> y llévate una <strong>rutina realista</strong> para tu tiempo disponible. <em>Gratis y sin crear cuenta.</em>
             </p>
-
-            <div id="cta-stage" class="cta-stage">
-              <button type="button" id="btn-start-check" class="pixel-btn pixel-btn-primary">
-                Hacer mi chequeo en 3 minutos
-              </button>
-
-              <!-- Martina sprite appears smoothly to the right of the button on hover/focus -->
-              <div class="cta-character-anchor" aria-hidden="true">
-                <div class="martina-wave-wrap">
-                  <svg viewBox="0 0 24 26" width="68" height="76" shape-rendering="crispEdges">
-                    <!-- Dark roots + pink balayage hair back -->
-                    <rect x="7" y="3" width="10" height="3" fill="#2b2024"/>
-                    <rect x="6" y="5" width="12" height="5" fill="#2b2024"/>
-                    <rect x="5" y="8" width="3" height="6" fill="#3a2a30"/>
-                    <rect x="16" y="8" width="3" height="6" fill="#3a2a30"/>
-                    <!-- Pink balayage strands -->
-                    <rect x="5" y="12" width="3" height="5" fill="#e5759e"/>
-                    <rect x="16" y="12" width="3" height="5" fill="#e5759e"/>
-                    <rect x="6" y="15" width="2" height="2" fill="#f6adc7"/>
-                    <rect x="16" y="15" width="2" height="2" fill="#f6adc7"/>
-                    <!-- Strawberry-leaf hairclip -->
-                    <rect x="14" y="4" width="3" height="2" fill="#e54878"/>
-                    <rect x="15" y="3" width="2" height="1" fill="#4b9468"/>
-                    <!-- Face -->
-                    <rect x="8" y="6" width="8" height="7" fill="#fbd7c4"/>
-                    <rect x="8" y="10" width="1" height="1" fill="#f29ab8"/>
-                    <rect x="15" y="10" width="1" height="1" fill="#f29ab8"/>
-                    <!-- Eyes & smile -->
-                    <rect x="9" y="8" width="2" height="2" fill="#232a24"/>
-                    <rect x="13" y="8" width="2" height="2" fill="#232a24"/>
-                    <rect x="9" y="8" width="1" height="1" fill="#ffffff"/>
-                    <rect x="13" y="8" width="1" height="1" fill="#ffffff"/>
-                    <rect x="11" y="11" width="2" height="1" fill="#b84a72"/>
-                    <!-- Bangs -->
-                    <rect x="8" y="5" width="8" height="2" fill="#2b2024"/>
-                    <rect x="7" y="6" width="2" height="2" fill="#2b2024"/>
-                    <rect x="15" y="6" width="2" height="2" fill="#2b2024"/>
-                    <!-- Cozy Terraria Adventure Tunic -->
-                    <rect x="7" y="13" width="10" height="7" fill="#2d6a46"/>
-                    <rect x="8" y="13" width="8" height="2" fill="#f3ecdc"/>
-                    <rect x="10" y="14" width="4" height="2" fill="#d9537f"/>
-                    <rect x="7" y="18" width="10" height="2" fill="#6c5944"/>
-                    <rect x="11" y="18" width="2" height="2" fill="#f6e1bf"/>
-                    <!-- Left arm -->
-                    <rect x="5" y="14" width="2" height="5" fill="#4b9468"/>
-                    <rect x="5" y="18" width="2" height="2" fill="#fbd7c4"/>
-                    <!-- Waving Right arm -->
-                    <g class="martina-arm-wave">
-                      <rect x="17" y="10" width="2" height="5" fill="#4b9468"/>
-                      <rect x="17" y="8" width="3" height="2" fill="#fbd7c4"/>
-                    </g>
-                    <!-- Boots -->
-                    <rect x="8" y="20" width="3" height="4" fill="#433527"/>
-                    <rect x="13" y="20" width="3" height="4" fill="#433527"/>
-                    <rect x="8" y="23" width="3" height="1" fill="#b84a72"/>
-                    <rect x="13" y="23" width="3" height="1" fill="#b84a72"/>
-                  </svg>
-                </div>
-                <span class="cta-mini-bubble">¡Vamos a tu ritmo!</span>
+          </div>
+          <div id="cta-stage" class="cta-stage">
+            <button type="button" id="btn-start-check" class="pixel-btn pixel-btn-primary">
+              Hacer mi chequeo en 3 minutos
+            </button>
+            <div class="cta-character-anchor" aria-hidden="true">
+              <div class="martina-wave-wrap">
+                <svg viewBox="0 0 24 26" width="68" height="76" shape-rendering="crispEdges">
+                  <rect x="7" y="3" width="10" height="3" fill="#2b2024"/>
+                  <rect x="6" y="5" width="12" height="5" fill="#2b2024"/>
+                  <rect x="5" y="8" width="3" height="6" fill="#3a2a30"/>
+                  <rect x="16" y="8" width="3" height="6" fill="#3a2a30"/>
+                  <rect x="5" y="12" width="3" height="5" fill="#e5759e"/>
+                  <rect x="16" y="12" width="3" height="5" fill="#e5759e"/>
+                  <rect x="6" y="15" width="2" height="2" fill="#f6adc7"/>
+                  <rect x="16" y="15" width="2" height="2" fill="#f6adc7"/>
+                  <rect x="14" y="4" width="3" height="2" fill="#e54878"/>
+                  <rect x="15" y="3" width="2" height="1" fill="#4b9468"/>
+                  <rect x="8" y="6" width="8" height="7" fill="#fbd7c4"/>
+                  <rect x="8" y="10" width="1" height="1" fill="#f29ab8"/>
+                  <rect x="15" y="10" width="1" height="1" fill="#f29ab8"/>
+                  <rect x="9" y="8" width="2" height="2" fill="#232a24"/>
+                  <rect x="13" y="8" width="2" height="2" fill="#232a24"/>
+                  <rect x="9" y="8" width="1" height="1" fill="#ffffff"/>
+                  <rect x="13" y="8" width="1" height="1" fill="#ffffff"/>
+                  <rect x="11" y="11" width="2" height="1" fill="#b84a72"/>
+                  <rect x="8" y="5" width="8" height="2" fill="#2b2024"/>
+                  <rect x="7" y="6" width="2" height="2" fill="#2b2024"/>
+                  <rect x="15" y="6" width="2" height="2" fill="#2b2024"/>
+                  <rect x="7" y="13" width="10" height="7" fill="#2d6a46"/>
+                  <rect x="8" y="13" width="8" height="2" fill="#f3ecdc"/>
+                  <rect x="10" y="14" width="4" height="2" fill="#d9537f"/>
+                  <rect x="7" y="18" width="10" height="2" fill="#6c5944"/>
+                  <rect x="11" y="18" width="2" height="2" fill="#f6e1bf"/>
+                  <rect x="5" y="14" width="2" height="5" fill="#4b9468"/>
+                  <rect x="5" y="18" width="2" height="2" fill="#fbd7c4"/>
+                  <g class="martina-arm-wave">
+                    <rect x="17" y="10" width="2" height="5" fill="#4b9468"/>
+                    <rect x="17" y="8" width="3" height="2" fill="#fbd7c4"/>
+                  </g>
+                  <rect x="8" y="20" width="3" height="4" fill="#433527"/>
+                  <rect x="13" y="20" width="3" height="4" fill="#433527"/>
+                  <rect x="8" y="23" width="3" height="1" fill="#b84a72"/>
+                  <rect x="13" y="23" width="3" height="1" fill="#b84a72"/>
+                </svg>
               </div>
+              <span class="cta-mini-bubble">¡Vamos a tu ritmo!</span>
             </div>
           </div>
-
-          <div class="cover-open-right" aria-hidden="true"></div>
         </div>
-              <div class="cover-extra-stack">
-        <!-- Otros tests / También puedes hacer -->
-        <section class="pixel-panel other-tests-panel reveal-on-scroll" aria-labelledby="other-tests-heading">
-          <div class="section-header-block" style="margin-bottom: 0;">
-            <h2 id="other-tests-heading" class="section-title">También puedes hacer</h2>
-            <p class="section-subtitle">Herramientas gratuitas para explorar qué estudiar y cómo cuidarte en el camino.</p>
-          </div>
-          <div class="other-tests-grid">
-            <article class="other-test-card">
-              <span class="other-test-badge">Nuevo · 15 preguntas</span>
-              <h3 class="plan-card-title">Test Vocacional y Rutas en Chile</h3>
-              <p class="plan-card-body">
-                Explora tus intereses (modelo RIASEC), incluye opciones si aún no lo tienes claro y revisa rutas universitarias, técnicas (IP/CFT) y cursos gratuitos para probar en Santiago y regiones.
-              </p>
-              <button type="button" id="btn-start-vocational" class="pixel-btn pixel-btn-primary" style="background-color: #2f6f8f; margin-top: auto;">
-                Hacer Test Vocacional
-              </button>
-            </article>
-          </div>
-        </section>
 
+        <!-- Cuadro 2: Test Vocacional (al lado derecho) -->
+        <div class="pixel-panel cover-hero-card">
+          <div>
+            <span class="other-test-badge" style="margin-bottom: var(--space-sm); display: inline-block;">También puedes hacer</span>
+            <h2 class="cover-headline" style="font-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);">Encuentra un camino que calce contigo</h2>
+            <p class="cover-subtitle" style="margin-bottom: var(--space-md);">
+              <em>Explora qué áreas te mueven sin presiones.</em> En pocos minutos descubre <strong>qué rutas universitarias, técnicas (IP/CFT) o cursos gratuitos</strong> en <strong>Santiago y regiones</strong> van mejor contigo —<em>incluso si aún no lo tienes claro</em>.
+            </p>
+          </div>
+          <div>
+            <button type="button" id="btn-start-vocational" class="pixel-btn pixel-btn-pink">
+              Hacer Test Vocacional
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-extra-stack">
         <!-- Bloque de Apoyo Emocional: No estás solo/a -->
         <section class="pixel-panel support-panel reveal-on-scroll" aria-labelledby="support-heading">
           <div class="support-header-row">
@@ -2552,14 +2540,17 @@
                 <rect x="15" y="3" width="3" height="2" fill="#e54878"/>
                 <rect x="16" y="2" width="2" height="1" fill="#4b9468"/>
                 <rect x="7" y="6" width="10" height="8" fill="#fbd7c4"/>
-                <rect x="7" y="11" width="2" height="1" fill="#f29ab8"/>
-                <rect x="15" y="11" width="2" height="1" fill="#f29ab8"/>
+                <rect x="7" y="10" width="2" height="2" fill="#f29ab8"/>
+                <rect x="15" y="10" width="2" height="2" fill="#f29ab8"/>
                 <g class="martina-eyes">
-                  <rect x="9" y="8" width="2" height="3" fill="#232a24"/>
-                  <rect x="13" y="8" width="2" height="3" fill="#232a24"/>
+                  <rect x="9" y="8" width="2" height="2" fill="#232a24"/>
+                  <rect x="13" y="8" width="2" height="2" fill="#232a24"/>
                   <rect x="9" y="8" width="1" height="1" fill="#ffffff"/>
                   <rect x="13" y="8" width="1" height="1" fill="#ffffff"/>
                 </g>
+                <!-- Sonrisa feliz -->
+                <rect x="10" y="11" width="1" height="1" fill="#b84a72"/>
+                <rect x="13" y="11" width="1" height="1" fill="#b84a72"/>
                 <rect x="11" y="12" width="2" height="1" fill="#b84a72"/>
                 <rect x="7" y="5" width="10" height="2" fill="#2b2024"/>
                 <rect x="6" y="14" width="12" height="10" fill="#2d6a46"/>
@@ -2568,8 +2559,8 @@
               </svg>
             </div>
             <div class="support-bubble-box">
-              <strong id="support-heading" style="color: #2f6f8f;">Martina dice:</strong>
-              «Prepararte para la vida académica puede llegar a ser muy frustrante. Recuerda que no estás solo/a y que siempre puedes contar con ayuda.»
+              <strong id="support-heading" style="color: var(--tertiary);">Martina dice:</strong>
+              «Prepararte para la vida académica puede llegar a ser muy <strong>frustrante</strong>. Recuerda que <strong>no estás solo/a</strong> y que <em>siempre puedes contar con ayuda</em>.»
             </div>
           </div>
 
@@ -2577,25 +2568,25 @@
             <article class="support-card reveal-on-scroll">
               <span class="support-card-num">*4141</span>
               <h3 class="support-card-title">Línea Prevención del Suicidio (MINSAL)</h3>
-              <p class="support-card-desc">Gratuita y confidencial desde celulares, atendida por psicólogos las 24 horas de lunes a domingo en todo Chile.</p>
+              <p class="support-card-desc">Atención <strong>gratuita</strong> y <em>confidencial</em> desde celulares, con psicólogos disponibles las <strong>24 horas</strong> de lunes a domingo en todo Chile.</p>
             </article>
 
             <article class="support-card reveal-on-scroll">
               <span class="support-card-num">Hablemos de Todo (INJUV)</span>
               <h3 class="support-card-title">Chat psicológico gratuito (15 a 29 años)</h3>
-              <p class="support-card-desc">Anónimo y confidencial sin necesidad de estar en crisis extrema. Lun–vie 10:00 a 22:00 y sáb 11:00 a 17:00.</p>
+              <p class="support-card-desc">Espacio <strong>anónimo</strong> y <em>confidencial</em> sin necesidad de estar en crisis extrema. Lun–vie 10:00 a 22:00 y sáb 11:00 a 17:00.</p>
               <a class="voc-link-btn" href="https://hablemosdetodo.injuv.gob.cl/" target="_blank" rel="noopener noreferrer">Ir al chat oficial</a>
             </article>
 
             <article class="support-card reveal-on-scroll">
               <span class="support-card-num">1515 · 600 360 7777</span>
               <h3 class="support-card-title">Fono Infancia/Adolescencia y Salud Responde</h3>
-              <p class="support-card-desc">1515 orienta a niños, niñas y adolescentes; Salud Responde (600 360 7777) atiende orientación en salud 24/7.</p>
+              <p class="support-card-desc"><strong>1515</strong> orienta de forma <em>gratuita</em> a niños, niñas y adolescentes; <strong>Salud Responde (600 360 7777)</strong> atiende orientación en salud <strong>24/7</strong>.</p>
             </article>
           </div>
         </section>
       </div>
-      </section>
+    </section>
 
       <!-- ====================================================
            PANTALLA 2: CUESTIONARIO (4 Bloques, 15 Preguntas)
