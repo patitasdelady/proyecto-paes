@@ -5790,14 +5790,80 @@
       ? `Marcaste varias opciones abiertas o parejas: <strong>es totalmente válido no tenerlo claro aún</strong>. En lugar de forzar una carrera única, te activamos una guía práctica para <em>probar experiencias reales gratis</em> y conocer mallas antes de elegir.`
       : `Tus respuestas muestran mayor afinidad hacia <strong>${RIASEC_META[top1].name}</strong> y <em>${RIASEC_META[top2].name}</em>. Úsalo como brújula orientativa para revisar mallas reales, conversar con estudiantes y comparar rutas universitarias y técnico-profesionales.`;
 
-    document.getElementById('riasec-bars-grid').innerHTML = res.sorted.map(([k, val], idx) => `
-      <div class="riasec-bar-row ${idx < 2 && val > 0 ? 'is-top' : ''}">
-        <div class="riasec-bar-head"><span>${RIASEC_META[k].name}</span><span>${Math.min(100, val)}%</span></div>
-        <div class="dim-meter-track" style="height: 14px;"><div class="dim-meter-fill" style="width: ${Math.min(100, val)}%;"></div></div>
-        <p style="margin:0; font-size:0.86rem; color: var(--on-surface-variant);">${RIASEC_META[k].desc}</p>
-      </div>
-    `).join('');
+    const riasecIcons = { R: 'brick', I: 'magnify', A: 'marker', S: 'compass', E: 'rocket', C: 'checklist' };
+    const martinaThinkSvg = `
+      <svg viewBox="0 0 24 24" width="84" height="90" shape-rendering="crispEdges" aria-hidden="true">
+        <g class="martina-hair-sway">
+          <rect x="6" y="2" width="12" height="4" fill="#2b2024"/>
+          <rect x="5" y="5" width="14" height="6" fill="#2b2024"/>
+          <rect x="4" y="8" width="3" height="7" fill="#3a2a30"/>
+          <rect x="17" y="8" width="3" height="7" fill="#3a2a30"/>
+          <rect x="4" y="13" width="3" height="6" fill="#e5759e"/>
+          <rect x="17" y="13" width="3" height="6" fill="#e5759e"/>
+          <rect x="5" y="16" width="2" height="3" fill="#f6adc7"/>
+          <rect x="17" y="16" width="2" height="3" fill="#f6adc7"/>
+        </g>
+        <rect x="15" y="3" width="3" height="2" fill="#e54878"/>
+        <rect x="16" y="2" width="2" height="1" fill="#4b9468"/>
+        <rect x="7" y="6" width="10" height="8" fill="#fbd7c4"/>
+        <rect x="7" y="11" width="2" height="1" fill="#f29ab8"/>
+        <rect x="15" y="11" width="2" height="1" fill="#f29ab8"/>
+        <!-- Ojos mirando ligeramente hacia arriba -->
+        <g class="martina-eyes">
+          <rect x="9" y="7" width="2" height="3" fill="#232a24"/>
+          <rect x="13" y="7" width="2" height="3" fill="#232a24"/>
+          <rect x="9" y="7" width="1" height="1" fill="#ffffff"/>
+          <rect x="13" y="7" width="1" height="1" fill="#ffffff"/>
+        </g>
+        <!-- Expresión pensativa -->
+        <rect x="12" y="12" width="2" height="1" fill="#b84a72"/>
+        <rect x="7" y="5" width="10" height="2" fill="#2b2024"/>
+        <rect x="6" y="14" width="12" height="10" fill="#2d6a46"/>
+        <rect x="8" y="14" width="8" height="2" fill="#f3ecdc"/>
+        <rect x="10" y="15" width="4" height="3" fill="#d9537f"/>
+        <!-- Mano apoyada en el mentón -->
+        <rect x="15" y="15" width="3" height="5" fill="#4b9468"/>
+        <rect x="12" y="13" width="3" height="2" fill="#fbd7c4"/>
+      </svg>
+    `;
 
+    const riasecGrid = document.getElementById('riasec-bars-grid');
+    if (riasecGrid) {
+      const cardsHtml = res.sorted.map(([k, val], idx) => {
+        const pct = Math.min(100, val);
+        const topClass = idx === 0 && val > 0 ? 'is-top' : (idx === 1 && val > 0 ? 'is-top2' : '');
+        const shortName = RIASEC_META[k].name.split(' (');
+        const iconHtml = PIXEL_ICONS[riasecIcons[k]] || PIXEL_ICONS.spark;
+        return `
+          <button type="button" class="riasec-mini-card riasec-pos-${idx} ${topClass}">
+            <div class="riasec-mini-head">
+              <div class="riasec-mini-id">
+                <span class="riasec-mini-icon" aria-hidden="true">${iconHtml}</span>
+                <span class="riasec-mini-name">${shortName}</span>
+              </div>
+              <span class="riasec-mini-pct">${pct}%</span>
+            </div>
+            <div class="dim-meter-track" style="height: 12px;">
+              <div class="dim-meter-fill ${idx >= 2 ? 'is-low' : ''}" style="width: ${pct}%;"></div>
+            </div>
+            <span class="riasec-mini-hint">Toca o pasa el mouse para ver detalle</span>
+            <div class="riasec-mini-desc"><div class="riasec-mini-desc-inner">${RIASEC_META[k].desc}</div></div>
+          </button>
+        `;
+      });
+
+      const martinaHubHtml = `
+        <div class="riasec-martina-hub">
+          <div class="pixel-speech-bubble">Hmm… ¿cuál te tinca más?</div>
+          <div class="riasec-martina-frame">${martinaThinkSvg}</div>
+        </div>
+      `;
+
+      riasecGrid.innerHTML = cardsHtml.slice(0, 3).join('') + martinaHubHtml + cardsHtml.slice(3).join('');
+      riasecGrid.querySelectorAll('.riasec-mini-card').forEach(btn => {
+        btn.addEventListener('click', () => btn.classList.toggle('is-open'));
+      });
+    }
     const keysToShow = res.isExploring ? ['R', 'I', 'A', 'S'] : [top1, top2, top3];
     document.getElementById('voc-routes-subtitle').textContent = res.isExploring
       ? 'Como estás en etapa de exploración, elige 3 a 5 alternativas para investigar sus mallas reales:'
