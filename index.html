@@ -2786,12 +2786,50 @@
       <section id="screen-results" class="screen" aria-labelledby="diag-main-title">
         <div class="results-stack">
 
-          <!-- Hero Summary + Martina Corner Portrait -->
+          <!-- Hero Summary + Martina Corner Portrait (Pieza Lego 2x2) -->
           <div class="pixel-panel diag-hero reveal-on-scroll">
-            <div>
+            <div class="diag-head-area">
               <h1 id="diag-main-title" class="diag-title">Mi diagnóstico</h1>
-              <p id="diag-bajada" class="diag-bajada"></p>
+            </div>
 
+            <!-- Martina en Fila 1 Columna 2 -->
+            <button type="button" id="martina-corner-btn" class="martina-corner-card" aria-label="Saludo de Martina">
+              <div id="martina-speech-bubble" class="pixel-speech-bubble">¡Hola, soy Martina!</div>
+              <div class="martina-portrait-frame">
+                <svg viewBox="0 0 24 24" width="94" height="100" shape-rendering="crispEdges" aria-hidden="true">
+                  <g class="martina-hair-sway">
+                    <rect x="6" y="2" width="12" height="4" fill="#2b2024"/>
+                    <rect x="5" y="5" width="14" height="6" fill="#2b2024"/>
+                    <rect x="4" y="8" width="3" height="7" fill="#3a2a30"/>
+                    <rect x="17" y="8" width="3" height="7" fill="#3a2a30"/>
+                    <rect x="4" y="13" width="3" height="6" fill="#e5759e"/>
+                    <rect x="17" y="13" width="3" height="6" fill="#e5759e"/>
+                    <rect x="5" y="16" width="2" height="3" fill="#f6adc7"/>
+                    <rect x="17" y="16" width="2" height="3" fill="#f6adc7"/>
+                  </g>
+                  <rect x="15" y="3" width="3" height="2" fill="#e54878"/>
+                  <rect x="16" y="2" width="2" height="1" fill="#4b9468"/>
+                  <rect x="7" y="6" width="10" height="8" fill="#fbd7c4"/>
+                  <rect x="7" y="11" width="2" height="1" fill="#f29ab8"/>
+                  <rect x="15" y="11" width="2" height="1" fill="#f29ab8"/>
+                  <g class="martina-eyes">
+                    <rect x="9" y="8" width="2" height="3" fill="#232a24"/>
+                    <rect x="13" y="8" width="2" height="3" fill="#232a24"/>
+                    <rect x="9" y="8" width="1" height="1" fill="#ffffff"/>
+                    <rect x="13" y="8" width="1" height="1" fill="#ffffff"/>
+                  </g>
+                  <rect x="11" y="12" width="2" height="1" fill="#b84a72"/>
+                  <rect x="7" y="5" width="10" height="2" fill="#2b2024"/>
+                  <rect x="6" y="14" width="12" height="10" fill="#2d6a46"/>
+                  <rect x="8" y="14" width="8" height="2" fill="#f3ecdc"/>
+                  <rect x="10" y="15" width="4" height="3" fill="#d9537f"/>
+                </svg>
+              </div>
+            </button>
+
+            <!-- Fila 2 completa: bajada + KPIs rodeando a Martina por abajo -->
+            <div class="diag-lego-bottom">
+              <p id="diag-bajada" class="diag-bajada"></p>
               <div class="diag-kpis">
                 <div class="kpi-tile is-priority">
                   <div class="kpi-label">Foco prioritario hoy</div>
@@ -2807,53 +2845,6 @@
                 </div>
               </div>
             </div>
-
-            <!-- Martina corner portrait with blink & hair micro-movements + speech bubble -->
-            <button type="button" id="martina-corner-btn" class="martina-corner-card" aria-label="Saludo de Martina">
-              <div id="martina-speech-bubble" class="pixel-speech-bubble">¡Hola, soy Martina!</div>
-              <div class="martina-portrait-frame">
-                <svg viewBox="0 0 24 24" width="94" height="100" shape-rendering="crispEdges" aria-hidden="true">
-                  <!-- Hair back with gentle sway -->
-                  <g class="martina-hair-sway">
-                    <rect x="6" y="2" width="12" height="4" fill="#2b2024"/>
-                    <rect x="5" y="5" width="14" height="6" fill="#2b2024"/>
-                    <rect x="4" y="8" width="3" height="7" fill="#3a2a30"/>
-                    <rect x="17" y="8" width="3" height="7" fill="#3a2a30"/>
-                    <!-- Pink balayage -->
-                    <rect x="4" y="13" width="3" height="6" fill="#e5759e"/>
-                    <rect x="17" y="13" width="3" height="6" fill="#e5759e"/>
-                    <rect x="5" y="16" width="2" height="3" fill="#f6adc7"/>
-                    <rect x="17" y="16" width="2" height="3" fill="#f6adc7"/>
-                  </g>
-                  <!-- Strawberry-leaf clip -->
-                  <rect x="15" y="3" width="3" height="2" fill="#e54878"/>
-                  <rect x="16" y="2" width="2" height="1" fill="#4b9468"/>
-                  <!-- Face -->
-                  <rect x="7" y="6" width="10" height="8" fill="#fbd7c4"/>
-                  <rect x="7" y="11" width="2" height="1" fill="#f29ab8"/>
-                  <rect x="15" y="11" width="2" height="1" fill="#f29ab8"/>
-                  <!-- Blinking eyes -->
-                  <g class="martina-eyes">
-                    <rect x="9" y="8" width="2" height="3" fill="#232a24"/>
-                    <rect x="13" y="8" width="2" height="3" fill="#232a24"/>
-                    <rect x="9" y="8" width="1" height="1" fill="#ffffff"/>
-                    <rect x="13" y="8" width="1" height="1" fill="#ffffff"/>
-                  </g>
-                  <!-- Smile -->
-                  <rect x="11" y="12" width="2" height="1" fill="#b84a72"/>
-                  <!-- Bangs -->
-                  <rect x="7" y="5" width="10" height="2" fill="#2b2024"/>
-                  <rect x="6" y="6" width="2" height="2" fill="#2b2024"/>
-                  <rect x="16" y="6" width="2" height="2" fill="#2b2024"/>
-                  <!-- Adventure tunic & scarf -->
-                  <rect x="6" y="14" width="12" height="10" fill="#2d6a46"/>
-                  <rect x="8" y="14" width="8" height="2" fill="#f3ecdc"/>
-                  <rect x="10" y="15" width="4" height="3" fill="#d9537f"/>
-                  <rect x="6" y="21" width="12" height="2" fill="#6c5944"/>
-                  <rect x="11" y="21" width="2" height="2" fill="#f6e1bf"/>
-                </svg>
-              </div>
-            </button>
           </div>
 
           <!-- Tus Dimensiones (Single Wide Card + Lateral Arrows) -->
