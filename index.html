@@ -2917,6 +2917,123 @@
 
         </div>
       </section>
+        <!-- ====================================================
+         PANTALLA 4: CUESTIONARIO VOCACIONAL (4 Bloques, 15 Preguntas)
+         ==================================================== -->
+    <section id="screen-vocational" class="screen" aria-label="Test Vocacional">
+      <div class="quiz-top-hud">
+        <div class="quiz-hud-row">
+          <span id="voc-hud-step-pill" class="quiz-hud-step">Paso 1 de 4</span>
+          <span id="voc-hud-answered-count" class="quiz-hud-answered">0 de 15 respondidas</span>
+        </div>
+        <div class="pixel-progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="voc-progressbar">
+          <div class="pixel-progress-seg is-current" data-seg="0"></div>
+          <div class="pixel-progress-seg" data-seg="1"></div>
+          <div class="pixel-progress-seg" data-seg="2"></div>
+          <div class="pixel-progress-seg" data-seg="3"></div>
+        </div>
+      </div>
+
+      <div class="cards-stack-stage">
+        <div class="stack-backdrop-card stack-backdrop-2" aria-hidden="true"></div>
+        <div class="stack-backdrop-card stack-backdrop-1" aria-hidden="true"></div>
+        <article id="voc-block-card" class="quiz-block-card">
+          <div class="block-header">
+            <div id="voc-block-kicker" class="block-kicker">Bloque 1 de 4</div>
+            <h2 id="voc-block-title" class="block-title">Tus intereses</h2>
+            <p id="voc-block-subtitle" class="block-subtitle">Actividades que te despiertan curiosidad (también vale marcar que aún no lo sabes).</p>
+          </div>
+          <div id="voc-questions-container" class="questions-list"></div>
+          <div id="voc-inline-error" class="quiz-inline-error" role="alert">
+            Responde todas las preguntas de este bloque para continuar.
+          </div>
+        </article>
+      </div>
+
+      <nav class="quiz-bottom-bar" aria-label="Navegación Test Vocacional">
+        <button type="button" id="btn-voc-prev" class="pixel-btn pixel-btn-secondary">Atrás</button>
+        <div id="voc-bottom-block-name" class="bottom-bar-center">Bloque 1 de 4 · Tus intereses</div>
+        <button type="button" id="btn-voc-next" class="pixel-btn pixel-btn-primary">Siguiente</button>
+      </nav>
+    </section>
+
+    <!-- ====================================================
+         PANTALLA 5: RESULTADOS VOCACIONALES ("Mi perfil vocacional")
+         ==================================================== -->
+    <section id="screen-voc-results" class="screen" aria-labelledby="voc-main-title">
+      <div class="results-stack">
+        <div class="pixel-panel diag-hero reveal-on-scroll">
+          <div>
+            <h1 id="voc-main-title" class="diag-title">Mi perfil vocacional</h1>
+            <p id="voc-bajada" class="diag-bajada"></p>
+            <div class="diag-kpis">
+              <div class="kpi-tile is-highlight">
+                <div class="kpi-label">Área principal</div>
+                <div id="voc-kpi-top1" class="kpi-value">—</div>
+              </div>
+              <div class="kpi-tile is-priority">
+                <div class="kpi-label">Segunda afinidad</div>
+                <div id="voc-kpi-top2" class="kpi-value">—</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-label">Modo sugerido</div>
+                <div id="voc-kpi-mode" class="kpi-value">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Áreas RIASEC completas -->
+        <section class="pixel-panel faq-section reveal-on-scroll" aria-labelledby="riasec-heading">
+          <div class="section-header-block">
+            <h2 id="riasec-heading" class="section-title">Tus 6 áreas de interés (RIASEC)</h2>
+            <p class="section-subtitle">Es un perfil completo y orientativo, no una etiqueta fija ni un límite.</p>
+          </div>
+          <div id="riasec-bars-grid" class="riasec-bars-grid"></div>
+        </section>
+
+        <!-- Familias de carreras, rutas y pruebas PAES -->
+        <section class="pixel-panel faq-section reveal-on-scroll" aria-labelledby="voc-routes-heading">
+          <div class="section-header-block">
+            <h2 id="voc-routes-heading" class="section-title">Rutas y familias de carreras para explorar</h2>
+            <p id="voc-routes-subtitle" class="section-subtitle"></p>
+          </div>
+          <div id="voc-routes-grid" class="voc-routes-grid"></div>
+          <div id="voc-funding-note" class="auth-note-box" style="margin-top: var(--space-md);"></div>
+        </section>
+
+        <!-- Exploración activa + Cursos gratuitos (Online y Regiones) -->
+        <section class="pixel-panel faq-section reveal-on-scroll" aria-labelledby="explore-heading">
+          <div class="section-header-block">
+            <h2 id="explore-heading" class="section-title">Ideas para probar en la práctica (gratis)</h2>
+            <p id="explore-subtitle" class="section-subtitle">Cursos cortos, idiomas y talleres presenciales u online en Santiago y regiones.</p>
+          </div>
+          <div class="explore-tabs">
+            <button type="button" id="tab-exp-online" class="auth-tab-btn is-active">100% Online (Todo Chile)</button>
+            <button type="button" id="tab-exp-region" class="auth-tab-btn">Presencial por región y comuna</button>
+          </div>
+          <div id="explore-grid" class="explore-grid"></div>
+        </section>
+
+        <!-- Botones de acción y guardado en Supabase -->
+        <div class="pixel-panel results-actions-bar reveal-on-scroll">
+          <div class="actions-btn-group">
+            <button type="button" id="btn-voc-repeat" class="pixel-btn pixel-btn-secondary">Repetir test vocacional</button>
+            <button type="button" id="btn-voc-save-cloud" class="pixel-btn pixel-btn-primary">Guardar mi perfil vocacional</button>
+          </div>
+          <div id="voc-feedback-msg" class="copy-feedback-msg" aria-live="polite"></div>
+        </div>
+
+        <!-- Historial vocacional en Supabase -->
+        <section id="voc-history-section" class="pixel-panel history-section reveal-on-scroll" style="display: none;" aria-labelledby="voc-history-heading">
+          <div class="section-header-block" style="margin-bottom: 0;">
+            <h2 id="voc-history-heading" class="section-title">Tu historial vocacional guardado</h2>
+            <p class="section-subtitle">Compara cómo evolucionan tus intereses a medida que pruebas cosas nuevas.</p>
+          </div>
+          <div id="voc-history-list" class="history-list"></div>
+        </section>
+      </div>
+    </section>
     </main>
   </div>
 
