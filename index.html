@@ -4124,26 +4124,19 @@
       /* ======================================================
          INTERSECTION OBSERVER (Scroll Reveal)
          ====================================================== */
-      function setupScrollReveal() {
-        const targets = document.querySelectorAll('#screen-results .reveal-on-scroll');
-        if (!('IntersectionObserver' in window)) {
-          targets.forEach(el => el.classList.add('is-visible'));
-          return;
-        }
-        const observer = new IntersectionObserver((entries, obs) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.1 });
-
-        targets.forEach(el => {
-          el.classList.remove('is-visible');
-          observer.observe(el);
-        });
-      }
+  function setupScrollReveal() {
+    const targets = document.querySelectorAll('.reveal-on-scroll');
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle('is-visible', entry.isIntersecting);
+      });
+    }, { threshold: 0.1 });
+    targets.forEach(el => observer.observe(el));
+  }
 
       /* ======================================================
          ANIMATED PIXEL ART BACKGROUND (Terraria / Minecraft)
