@@ -5378,15 +5378,17 @@
     }).join('');
 
     document.getElementById('voc-funding-note').innerHTML = `
-      <strong>Sobre becas, gratuidad y transparencia:</strong> Existen instituciones adscritas a gratuidad y también universidades o IP privados sin gratuidad que ofrecen <strong>becas internas de hasta el 100%</strong> según puntaje PAES, NEM o evaluación socioeconómica. Separa siempre los <strong>datos oficiales verificables</strong> (aranceles, duración real, empleabilidad e ingresos en MiFuturo.cl, requisitos en DEMRE y admisión TP/U en Acceso Mineduc) de las <em>experiencias subjetivas</em> que cuentan estudiantes en redes como TikTok o Instagram.
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+      <strong style="color: var(--on-primary-container);">Becas, gratuidad y dónde verificar datos reales:</strong>
+      <ul class="voc-info-list">
+        <li><strong>Gratuidad y becas internas:</strong> Además de las instituciones con gratuidad, muchas universidades e IP privados ofrecen <em>becas internas de hasta el 100%</em> por puntaje PAES, NEM o situación socioeconómica.</li>
+        <li><strong>Datos oficiales vs. redes sociales:</strong> Contrasta las <em>experiencias subjetivas</em> de TikTok o Instagram con <strong>cifras reales</strong> (aranceles, duración real, empleabilidad e ingresos).</li>
+      </ul>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
         <a class="voc-link-btn" href="https://www.mifuturo.cl/" target="_blank" rel="noopener noreferrer">MiFuturo.cl (+10.000 carreras)</a>
         <a class="voc-link-btn" href="https://demre.cl/" target="_blank" rel="noopener noreferrer">DEMRE (Pruebas PAES)</a>
         <a class="voc-link-btn" href="https://acceso.mineduc.cl/" target="_blank" rel="noopener noreferrer">Acceso Mineduc (U / TP / PACE)</a>
       </div>
     `;
-
-    vocState.exploreTab = 'online';
     vocState.exploreIdx = 0;
     document.getElementById('tab-exp-online')?.classList.add('is-active');
     document.getElementById('tab-exp-region')?.classList.remove('is-active');
