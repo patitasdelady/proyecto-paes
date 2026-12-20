@@ -4148,6 +4148,260 @@
         }
       }
 
+      /* ======================================================
+         SUPABASE AUTH & CLOUD HISTORY
+         ====================================================== */
+      const SUPABASE_URL = 'https://guwlqwpgopdgewccdikz.supabase.co';
+      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_NZ76r9ckeks1W64PNgvUOQ_cd5w_NH8';
+      const sbClient = (window.supabase && typeof window.supabase.createClient === 'function')
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+        : null;
+
+      let currentUser = null;
+      let pendingSaveAfterAuth = false;
+      let upgradingAnonMode = false;
+
+      function setAuthMsg(text, isError) {
+        const msgEl = document.getElementById('auth-msg');
+        if (!msgEl) return;
+        msgEl.textContent = text || '';
+        msgEl.classList.toggle('is-error', Boolean(isError));
+      }
+
+      function switchAuthTab(mode) {
+        const isAnon = mode === 'anon';
+        document.getElementById('tab-anon')?.classList.toggle('is-active', isAnon);
+        document.getElementById('tab-email')?.classList.toggle('is-active', !isAnon);
+        const panelAnon = document.getElementById('panel-anon');
+        const panelEmail = document.getElementById('panel-email');
+        if (panelAnon) panelAnon.style.display = isAnon ? 'grid' : 'none';
+        if (panelEmail) panelEmail.style.display = isAnon ? 'none' : 'grid';
+        setAuthMsg('', false);
+      }
+
+      function openAuthModal(preferEmail) {
+        const modal = document.getElementById('auth-modal');
+        if (!modal) return;
+        switchAuthTab(preferEmail ? 'email' : 'anon');
+        modal.classList.add('is-open');
+      }
+
+      function closeAuthModal() {
+        document.getElementById('auth-modal')?.classList.remove('is-open');
+        upgradingAnonMode = false;
+        setAuthMsg('', false);
+      }
+
+      function updateAuthUI() {
+        const chip = document.getElementById('auth-user-chip');
+        const openBtn = document.getElementById('btn-open-auth');
+        const logoutBtn = document.getElementById('btn-logout');
+        const upgradeBanner = document.getElementById('history-upgrade-banner');
+
+        if (currentUser) {
+          const isAnon = Boolean(currentUser.is_anonymous);
+          if (chip) {
+            chip.textContent = isAnon ? 'Sesión rápida (sin correo)' : (currentUser.email || 'Cuenta activa');
+            chip.style.display = 'inline-flex';
+          }
+          if (openBtn) openBtn.style.display = 'none';
+          if (logoutBtn) logoutBtn.style.display = 'inline-flex';
+          if (upgradeBanner) upgradeBanner.style.display = isAnon ? 'block' : 'none';
+        } else {
+          if (chip) chip.style.display = 'none';
+          if (openBtn) openBtn.style.display = 'inline-flex';
+          if (logoutBtn) logoutBtn.style.display = 'none';
+          if (upgradeBanner) upgradeBanner.style.display = 'none';
+        }
+      }
+
+      async function loadDiagnosticHistory() {
+        const section = document.getElementById('history-section');
+        const listEl = document.getElementById('history-list');
+        if (!sbClient || !currentUser || !section || !listEl) {
+          if (section) section.style.display = 'none';
+          return;
+        }
+
+        const { data, error } = await sbClient
+          .from('study_diagnostics')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(10);
+
+        if (error) return;
+        section.style.display = 'grid';
+
+        if (!data || data.length === 0) {
+          listEl.innerHTML = '<p style="margin:0; color: var(--on-surface-variant);">Aún no tienes chequeos guardados. Presiona «Guardar mi progreso» para registrar este.</p>';
+          return;
+        }
+
+        listEl.innerHTML = data.map(row => {
+          const d = new Date(row.created_at).toLocaleDateString('es-CL', { day: '2-digit', month: 'short', year: 'numeric' });
+          const who = row.nickname ? ` · ${row.nickname}` : '';
+          return `
+            <div class="history-row">
+              <div>
+                <div class="history-meta">${d}${who}</div>
+                <div class="history-scores">General: ${row.overall_pct}% · Planif: ${row.pct_planificacion}% · Conc: ${row.pct_concentracion}% · Técnicas: ${row.pct_tecnicas}% · Error: ${row.pct_error}%</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      async function saveCurrentDiagnosticToCloud() {
+        const feedback = document.getElementById('copy-feedback-msg');
+        if (!sbClient || !currentUser) return;
+
+        const diag = computeDiagnostic();
+        const byKey = {};
+        diag.dims.forEach(d => { byKey[d.key] = d.pct; });
+        const nickInput = document.getElementById('anon-nickname');
+        const nickname = (nickInput && nickInput.value.trim()) ? nickInput.value.trim() : null;
+
+        const { error } = await sbClient.from('study_diagnostics').insert([{
+          user_id: currentUser.id,
+          nickname,
+          pct_planificacion: byKey.planificacion ?? 0,
+          pct_concentracion: byKey.concentracion ?? 0,
+          pct_tecnicas: byKey.tecnicas ?? 0,
+          pct_error: byKey.error ?? 0,
+          overall_pct: diag.avgPct,
+          bottleneck_key: diag.bottleneck.key,
+          p1: diag.p1,
+          p2: diag.p2,
+          p3: diag.p3,
+          p13: diag.p13,
+          p14: diag.p14,
+          p15: diag.p15
+        }]);
+
+        if (error) {
+          if (feedback) feedback.textContent = 'No se pudo guardar en la nube. Revisa tu conexión.';
+          return;
+        }
+        if (feedback) feedback.textContent = '¡Diagnóstico guardado en tu historial!';
+        await loadDiagnosticHistory();
+      }
+
+      async function initSupabaseAuth() {
+        if (!sbClient) return;
+
+        const { data: { session } } = await sbClient.auth.getSession();
+        currentUser = session ? session.user : null;
+        updateAuthUI();
+        if (currentUser) loadDiagnosticHistory();
+
+        sbClient.auth.onAuthStateChange((_event, nextSession) => {
+          currentUser = nextSession ? nextSession.user : null;
+          updateAuthUI();
+          if (currentUser) loadDiagnosticHistory();
+          else {
+            const sec = document.getElementById('history-section');
+            if (sec) sec.style.display = 'none';
+          }
+        });
+
+        document.getElementById('btn-open-auth')?.addEventListener('click', () => {
+          pendingSaveAfterAuth = false;
+          openAuthModal(false);
+        });
+        document.getElementById('btn-close-auth')?.addEventListener('click', closeAuthModal);
+        document.getElementById('tab-anon')?.addEventListener('click', () => switchAuthTab('anon'));
+        document.getElementById('tab-email')?.addEventListener('click', () => switchAuthTab('email'));
+
+        document.getElementById('btn-save-cloud')?.addEventListener('click', async () => {
+          if (currentUser) {
+            await saveCurrentDiagnosticToCloud();
+          } else {
+            pendingSaveAfterAuth = true;
+            openAuthModal(false);
+          }
+        });
+
+        document.getElementById('btn-upgrade-anon')?.addEventListener('click', () => {
+          upgradingAnonMode = true;
+          openAuthModal(true);
+          setAuthMsg('Ingresa tu correo y clave para conservar tu historial en cualquier dispositivo.', false);
+        });
+
+        document.getElementById('btn-submit-anon')?.addEventListener('click', async () => {
+          setAuthMsg('Creando sesión rápida...', false);
+          const { data, error } = await sbClient.auth.signInAnonymously();
+          if (error) {
+            setAuthMsg(error.message, true);
+            return;
+          }
+          currentUser = data.user;
+          closeAuthModal();
+          if (pendingSaveAfterAuth) {
+            pendingSaveAfterAuth = false;
+            await saveCurrentDiagnosticToCloud();
+          }
+        });
+
+        document.getElementById('btn-submit-signup')?.addEventListener('click', async () => {
+          const email = document.getElementById('auth-email')?.value.trim();
+          const password = document.getElementById('auth-password')?.value;
+          if (!email || !password || password.length < 6) {
+            setAuthMsg('Ingresa un correo válido y una clave de al menos 6 caracteres.', true);
+            return;
+          }
+
+          if (upgradingAnonMode && currentUser && currentUser.is_anonymous) {
+            const { error: e1 } = await sbClient.auth.updateUser({ email });
+            if (e1) { setAuthMsg(e1.message, true); return; }
+            const { error: e2 } = await sbClient.auth.updateUser({ password });
+            if (e2) {
+              setAuthMsg('Revisa tu correo para confirmar el cambio y luego define tu clave.', false);
+              return;
+            }
+            closeAuthModal();
+            return;
+          }
+
+          const { data, error } = await sbClient.auth.signUp({ email, password });
+          if (error) { setAuthMsg(error.message, true); return; }
+          if (!data.session) {
+            setAuthMsg('Cuenta creada. Revisa tu correo para confirmarla antes de entrar.', false);
+            return;
+          }
+          currentUser = data.user;
+          closeAuthModal();
+          if (pendingSaveAfterAuth) {
+            pendingSaveAfterAuth = false;
+            await saveCurrentDiagnosticToCloud();
+          }
+        });
+
+        document.getElementById('btn-submit-signin')?.addEventListener('click', async () => {
+          const email = document.getElementById('auth-email')?.value.trim();
+          const password = document.getElementById('auth-password')?.value;
+          if (!email || !password) {
+            setAuthMsg('Escribe tu correo y contraseña.', true);
+            return;
+          }
+          const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
+          if (error) { setAuthMsg('Correo o contraseña incorrectos.', true); return; }
+          currentUser = data.user;
+          closeAuthModal();
+          if (pendingSaveAfterAuth) {
+            pendingSaveAfterAuth = false;
+            await saveCurrentDiagnosticToCloud();
+          }
+        });
+
+        document.getElementById('btn-logout')?.addEventListener('click', async () => {
+          await sbClient.auth.signOut();
+          currentUser = null;
+          updateAuthUI();
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', initSupabaseAuth);
+      
       document.addEventListener('DOMContentLoaded', initApp);
     })();
   </script>
