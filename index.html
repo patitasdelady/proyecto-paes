@@ -5585,8 +5585,7 @@
     const top3 = res.sorted[2][0];
     document.getElementById('voc-kpi-top1').textContent = res.isExploring ? 'Por explorar' : RIASEC_META[top1].name.split(' (')[0];
     document.getElementById('voc-kpi-top2').textContent = res.isExploring ? 'Sin apuro' : RIASEC_META[top2].name.split(' (')[0];
-    document.getElementById('voc-kpi-mode').textContent = res.isExploring ? 'Exploración activa' : `Perfil ${res.topCode}`;
-
+    document.getElementById('voc-kpi-mode').textContent = res.isExploring ? 'Probar cursos gratis' : 'Comparar mallas reales';
     document.getElementById('voc-bajada').innerHTML = res.isExploring
       ? `Marcaste varias opciones abiertas o parejas: <strong>es totalmente válido no tenerlo claro aún</strong>. En lugar de forzar una carrera única, te activamos una guía práctica para <em>probar experiencias reales gratis</em> y conocer mallas antes de elegir.`
       : `Tus respuestas muestran mayor afinidad hacia <strong>${RIASEC_META[top1].name}</strong> y <em>${RIASEC_META[top2].name}</em>. Úsalo como brújula orientativa para revisar mallas reales, conversar con estudiantes y comparar rutas universitarias y técnico-profesionales.`;
