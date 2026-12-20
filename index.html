@@ -2073,51 +2073,50 @@
     /* ======================================================
        TEST VOCACIONAL (Paleta Opción 1: Celeste + Terracota)
        ====================================================== */
+    /* ======================================================
+       TEST VOCACIONAL (Celeste pastel + Rosado)
+       ====================================================== */
     body.theme-vocational {
-      --primary: #2f6f8f;
-      --primary-hover: #245770;
-      --primary-bright: #4d90b3;
-      --primary-container: #d9eef7;
-      --on-primary-container: #15394c;
-      --tertiary: #b8652a;
-      --tertiary-hover: #99501e;
-      --tertiary-container: #fae7d4;
-      --on-tertiary-container: #5e2e0b;
-      --pink-soft: #e09f6e;
-      --focus: #b8652a;
-      --positive: #2f6f8f;
+      --primary: #5aa3c8;
+      --primary-hover: #4289ad;
+      --primary-bright: #89c4e2;
+      --primary-container: #e1f2fb;
+      --on-primary-container: #18445c;
+      --tertiary: #b84a72;
+      --tertiary-hover: #9c385c;
+      --tertiary-container: #fae1ea;
+      --on-tertiary-container: #6b1d3b;
+      --pink-soft: #f29ab8;
+      --focus: #b84a72;
+      --positive: #5aa3c8;
+    }
+
+    .cover-layout {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+      min-height: auto;
+      padding-bottom: var(--space-lg);
+    }
+
+    .cover-hero-card {
+      max-width: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .cover-extra-stack {
       display: grid;
       gap: var(--space-xl);
-      margin-top: var(--space-lg);
+      margin-top: var(--space-md);
       padding-bottom: var(--space-2xl);
     }
 
-    .other-tests-panel,
     .support-panel {
       padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
       display: grid;
       gap: var(--space-md);
       background: var(--surface-cover-card);
-    }
-
-    .other-tests-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: var(--space-md);
-    }
-
-    .other-test-card {
-      padding: var(--space-lg);
-      background: var(--surface-card-opaque);
-      border: 3px solid var(--outline-dark);
-      border-radius: var(--rounded);
-      box-shadow: var(--pixel-bevel), var(--pixel-shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
     }
 
     .other-test-badge {
@@ -2128,9 +2127,9 @@
       text-transform: uppercase;
       padding: 0.2rem 0.55rem;
       border-radius: var(--rounded);
-      background: #d9eef7;
-      color: #15394c;
-      border: 2px solid #2f6f8f;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 2px solid var(--tertiary);
     }
 
     .support-header-row {
@@ -2174,7 +2173,7 @@
       font-family: var(--font-label);
       font-weight: 700;
       font-size: 1.15rem;
-      color: #2f6f8f;
+      color: var(--tertiary);
     }
 
     .support-card-title {
@@ -2190,6 +2189,12 @@
       line-height: 1.48;
       color: var(--on-surface-variant);
       margin: 0;
+    }
+
+    .voc-neutral-btn {
+      margin-top: var(--space-sm);
+      width: 100%;
+      justify-content: flex-start;
     }
 
     .riasec-bars-grid {
@@ -2220,15 +2225,13 @@
       font-size: 0.95rem;
     }
 
-    .voc-routes-grid,
-    .explore-grid {
+    .voc-routes-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: var(--space-md);
     }
 
-    .voc-route-card,
-    .explore-card {
+    .voc-route-card {
       padding: var(--space-lg);
       background: var(--surface-card-opaque);
       border: 2px solid var(--outline-dark);
@@ -2243,7 +2246,34 @@
       display: flex;
       gap: var(--space-sm);
       flex-wrap: wrap;
-      margin-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .explore-carousel {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .explore-card {
+      padding: var(--space-lg);
+      background: var(--surface-card-opaque);
+      border: 2px solid var(--outline-dark);
+      border-radius: var(--rounded);
+      box-shadow: var(--pixel-bevel), 3px 3px 0 var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      min-height: 190px;
+    }
+
+    .explore-counter {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      text-align: center;
+      margin-top: var(--space-sm);
     }
 
     .voc-link-btn {
