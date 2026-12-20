@@ -4791,6 +4791,500 @@
         });
       }
 
+        /* ======================================================
+     TEST VOCACIONAL (15 Preguntas, RIASEC + Exploración)
+     ====================================================== */
+  const VOC_BLOCKS = [
+    {
+      id: 'vb1',
+      name: 'Tus intereses (RIASEC)',
+      subtitle: 'Lo que te despierta curiosidad. Si no lo sabes aún, elige la opción abierta.',
+      questions: [
+        {
+          id: 'v1', type: 'rows',
+          text: 'V1. Si tuvieras una tarde libre para meterte en un proyecto por puro gusto, ¿qué elegirías?',
+          options: [
+            { letter: 'A', riasec: 'R', label: 'Armar, reparar o hacer algo práctico con las manos o el cuerpo' },
+            { letter: 'B', riasec: 'I', label: 'Investigar cómo funciona un fenómeno, dato o tecnología' },
+            { letter: 'C', riasec: 'A', label: 'Crear algo visual, musical, audiovisual o escrito' },
+            { letter: 'D', riasec: 'S', label: 'Acompañar, enseñar o ayudar a otras personas' },
+            { letter: 'E', riasec: 'N', label: 'Aún no lo sé / No lo he probado' }
+          ]
+        },
+        {
+          id: 'v2', type: 'rows',
+          text: 'V2. Si te tocara aportar en una actividad de tu curso o grupo, ¿qué rol te saldría más natural?',
+          options: [
+            { letter: 'A', riasec: 'C', label: 'Ordenar listas, presupuestos, horarios y detalles' },
+            { letter: 'B', riasec: 'E', label: 'Coordinar al equipo, proponer metas y convencer' },
+            { letter: 'C', riasec: 'A', label: 'Diseñar el afiche, la estética o la idea creativa' },
+            { letter: 'D', riasec: 'S', label: 'Explicar o guiar a quienes van más atrás' },
+            { letter: 'E', riasec: 'N', label: 'Aún no lo sé' }
+          ]
+        },
+        {
+          id: 'v3', type: 'rows',
+          text: 'V3. ¿Qué tipo de contenido te atrapa más cuando ves videos o lees por gusto?',
+          options: [
+            { letter: 'A', riasec: 'I', label: 'Ciencia, misterios, programación o análisis profundo' },
+            { letter: 'B', riasec: 'R', label: 'Oficios, mecánica, cocina, deporte o naturaleza' },
+            { letter: 'C', riasec: 'E', label: 'Emprendimiento, debates, leyes o actualidad' },
+            { letter: 'D', riasec: 'A', label: 'Arte, diseño, música, cine o escritura' },
+            { letter: 'E', riasec: 'N', label: 'Veo de todo un poco / Aún no lo sé' }
+          ]
+        },
+        {
+          id: 'v4', type: 'rows',
+          text: 'V4. ¿Qué tarea sentirías más llevadera durante 2 horas seguidas?',
+          options: [
+            { letter: 'A', riasec: 'C', label: 'Ordenar planillas, datos, cuentas o archivos con precisión' },
+            { letter: 'B', riasec: 'I', label: 'Hacer experimentos, buscar patrones o resolver enigmas lógicos' },
+            { letter: 'C', riasec: 'S', label: 'Escuchar, cuidar, enseñar o trabajar con grupos humanos' },
+            { letter: 'D', riasec: 'R', label: 'Construir, operar herramientas o moverme en terreno' },
+            { letter: 'E', riasec: 'N', label: 'No lo he probado suficiente para saberlo' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'vb2',
+      name: 'Entorno y valores',
+      subtitle: 'Cómo te imaginas tu día a día y qué valoras más al trabajar.',
+      questions: [
+        {
+          id: 'v5', type: 'rows',
+          text: 'V5. ¿En qué ambiente te imaginas trabajando más cómodo/a?',
+          options: [
+            { letter: 'A', riasec: 'R', label: 'Taller, terreno, obra o al aire libre' },
+            { letter: 'B', riasec: 'A', label: 'Estudio creativo o espacio flexible' },
+            { letter: 'C', riasec: 'S', label: 'Sala, clínica, comunidad o trato directo con público' },
+            { letter: 'D', riasec: 'C', label: 'Oficina ordenada, laboratorio o entorno digital estructurado' },
+            { letter: 'E', riasec: 'N', label: 'No estoy seguro/a aún' }
+          ]
+        },
+        {
+          id: 'v6', type: 'rows',
+          text: 'V6. ¿Qué te importa más lograr con lo que estudies?',
+          options: [
+            { letter: 'A', riasec: 'C', label: 'Estabilidad, reglas claras y orden' },
+            { letter: 'B', riasec: 'S', label: 'Impacto directo y apoyo a otras personas' },
+            { letter: 'C', riasec: 'A', label: 'Libertad para crear o expresarme' },
+            { letter: 'D', riasec: 'E', label: 'Autonomía, liderazgo o crecimiento económico' },
+            { letter: 'E', riasec: 'N', label: 'Aún estoy descubriendo qué priorizo' }
+          ]
+        },
+        {
+          id: 'v7', type: 'rows',
+          text: 'V7. ¿Cómo prefieres que sea tu rutina diaria?',
+          options: [
+            { letter: 'A', riasec: 'C', label: 'Predecible, con pasos claros y organizados' },
+            { letter: 'B', riasec: 'E', label: 'Cambiante, con desafíos de gestión y acuerdos' },
+            { letter: 'C', riasec: 'I', label: 'Resolviendo problemas técnicos o científicos complejos' },
+            { letter: 'D', riasec: 'R', label: 'Práctica, viendo resultados concretos y tangibles' },
+            { letter: 'E', riasec: 'N', label: 'No sé qué prefiero todavía' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'vb3',
+      name: 'Relación con la dificultad',
+      subtitle: 'Qué desafíos sostendrías y cómo reaccionas ante lo que aún no conoces.',
+      questions: [
+        {
+          id: 'v8', type: 'rows',
+          text: 'V8. ¿Qué tipo de desafío académico o práctico estarías dispuesto/a a sostener varios años?',
+          options: [
+            { letter: 'A', riasec: 'R', label: 'Aprender haciendo en práctica directa y terreno' },
+            { letter: 'B', riasec: 'A', label: 'Lectura intensa, redacción, creación o argumentación' },
+            { letter: 'C', riasec: 'I', label: 'Cálculo, fórmulas, laboratorio y análisis lógico' },
+            { letter: 'D', riasec: 'S', label: 'Trabajo continuo con personas y situaciones emocionales' },
+            { letter: 'E', riasec: 'N', label: 'Aún no sé cuál sostendría mejor' }
+          ]
+        },
+        {
+          id: 'v9', type: 'rows',
+          text: 'V9. Cuando un tema difícil no te sale a la primera, ¿qué suele pasarte?',
+          options: [
+            { letter: 'A', riasec: 'N', label: 'Suelo evitarlo y cambiar de tema' },
+            { letter: 'B', riasec: 'S', label: 'Me frustra, pero lo intento si alguien me guía' },
+            { letter: 'C', riasec: 'C', label: 'Busco entenderlo paso a paso con orden' },
+            { letter: 'D', riasec: 'I', label: 'Me pica la curiosidad hasta descifrar cómo funciona' }
+          ]
+        },
+        {
+          id: 'v10', type: 'rows',
+          text: 'V10. Si un área te llama la atención pero nunca la has probado en la práctica, ¿qué haces?',
+          options: [
+            { letter: 'A', riasec: 'C', label: 'Prefiero irme a algo que ya conozco más' },
+            { letter: 'B', riasec: 'E', label: 'Me da duda, pero la probaría en un taller corto' },
+            { letter: 'C', riasec: 'I', label: 'Investigo cómo es el día a día y su malla real' },
+            { letter: 'D', riasec: 'A', label: 'Me animo a experimentarla antes de decidir' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'vb4',
+      name: 'Realidad y rutas posibles',
+      subtitle: 'Contexto chileno: duración, instituciones, jornada y financiamiento (sin cerrar puertas).',
+      questions: [
+        {
+          id: 'v11', type: 'rows',
+          text: 'V11. ¿Cuánto tiempo proyectas dedicarle a estudiar después del colegio?',
+          options: [
+            { letter: 'A', label: 'Cursos cortos u oficio práctico (meses a 1 año)' },
+            { letter: 'B', label: 'Carrera técnica de 2 a 3 años (CFT o IP)' },
+            { letter: 'C', label: 'Carrera profesional de 4 a 5 años' },
+            { letter: 'D', label: 'Carrera larga de 5+ años o especialidad' },
+            { letter: 'E', label: 'Estoy abierto/a a más de una opción.' }
+          ]
+        },
+        {
+          id: 'v12', type: 'rows',
+          text: 'V12. ¿Qué caminos de estudio consideras hoy?',
+          options: [
+            { letter: 'A', label: 'Universidad' },
+            { letter: 'B', label: 'Instituto Profesional (IP) o Centro de Formación Técnica (CFT)' },
+            { letter: 'C', label: 'Ambos, o también oficios y escuelas de FF.AA.' },
+            { letter: 'D', label: 'No conozco bien las diferencias todavía' }
+          ]
+        },
+        {
+          id: 'v13', type: 'rows',
+          text: 'V13. ¿En qué jornada o modalidad te proyectas estudiando?',
+          options: [
+            { letter: 'A', label: 'Diurna presencial' },
+            { letter: 'B', label: 'Vespertina (para compatibilizar con trabajo)' },
+            { letter: 'C', label: 'Híbrida u online' },
+            { letter: 'D', label: 'Aún no lo tengo claro' }
+          ]
+        },
+        {
+          id: 'v14', type: 'rows',
+          text: 'V14. ¿Qué peso tiene hoy el costo, becas o gratuidad en tu decisión? (Solo informativo: nunca te ocultaremos opciones)',
+          options: [
+            { letter: 'A', label: 'Necesito gratuidad, beca estatal/interna o arancel bajo sí o sí' },
+            { letter: 'B', label: 'Busco buena relación costo-duración y becas posibles' },
+            { letter: 'C', label: 'Tengo margen flexible para comparar instituciones' },
+            { letter: 'D', label: 'Aún estoy averiguando cómo funcionan los beneficios' }
+          ]
+        },
+        {
+          id: 'v15', type: 'rows',
+          text: 'V15. ¿Cómo ves hoy tu preparación respecto a las pruebas PAES?',
+          options: [
+            { letter: 'A', label: 'Prefiero rutas sin PAES (IP/CFT/oficios) o con menor exigencia' },
+            { letter: 'B', label: 'Daré obligatorias (Lectora + M1) y 1 electiva (Ciencias o Historia)' },
+            { letter: 'C', label: 'Apunto a carreras que también piden Matemática 2 (M2)' },
+            { letter: 'D', label: 'Quiero ver todas mis opciones primero antes de definir pruebas' }
+          ]
+        }
+      ]
+    }
+  ];
+
+  const RIASEC_META = {
+    R: { name: 'Realista (Práctico / Terreno)', desc: 'Disfrutas trabajar con herramientas, máquinas, naturaleza, deporte o resultados físicos concretos.' },
+    I: { name: 'Investigador (Ciencia / Análisis)', desc: 'Te atrae entender el porqué de las cosas, investigar datos, experimentar y resolver problemas lógicos.' },
+    A: { name: 'Artístico (Creación / Expresión)', desc: 'Te motiva diseñar, comunicar, escribir, crear estética o trabajar en formatos abiertos.' },
+    S: { name: 'Social (Personas / Cuidado / Enseñanza)', desc: 'Conectas con acompañar, enseñar, escuchar, cuidar la salud o trabajar en comunidad.' },
+    E: { name: 'Emprendedor (Liderazgo / Gestión)', desc: 'Te entusiasma coordinar proyectos, negociar, liderar equipos o impulsar ideas.' },
+    C: { name: 'Convencional (Orden / Datos / Estructura)', desc: 'Valoras la precisión, organizar procesos, manejar cifras, normas claras y planificación.' }
+  };
+
+  const ROUTE_CATALOG = {
+    R: { title: 'Ingeniería Aplicada, Oficios, Agro y Deporte', uni: 'Agronomía, Geología, Kinesiología, Construcción Civil, Educación Física', tp: 'Técnico en Mecánica Automotriz, Electricidad Industrial, Gastronomía, Prevención de Riesgos (IP/CFT)', paes: 'Lectora + M1 + Ciencias (y M2 en varias ingenierías civiles).' },
+    I: { title: 'Ciencias, Tecnología, Datos y Salud Clínica', uni: 'Ingeniería en Computación/Datos, Bioquímica, Medicina, Química, Estadística', tp: 'Analista Programador, Técnico en Ciberseguridad, Laboratorio Clínico, Automatización (IP/CFT)', paes: 'Lectora + M1 + Ciencias (M2 obligatoria en ingenierías y ciencias exactas).' },
+    A: { title: 'Diseño, Comunicación, Artes y Arquitectura', uni: 'Arquitectura, Diseño Gráfico/Industrial, Periodismo, Artes Visuales, Música', tp: 'Diseño Digital, Producción Audiovisual, Ilustración, Sonido (IP/CFT)', paes: 'Lectora + M1 + Historia o Ciencias (algunas piden prueba especial).' },
+    S: { title: 'Salud, Educación, Psicología y Trabajo Social', uni: 'Enfermería, Psicología, Pedagogías, Terapia Ocupacional, Trabajo Social, Fonoaudiología', tp: 'Técnico en Enfermería (TENS), Asistente de Párvulos, Trabajo Social Técnico (IP/CFT)', paes: 'Lectora + M1 + Ciencias o Historia según carrera.' },
+    E: { title: 'Administración, Derecho, Negocios y Gestión', uni: 'Derecho, Ingeniería Comercial, Administración Pública, Relaciones Públicas', tp: 'Administración de Empresas, Comercio Exterior, Turismo, Marketing Digital (IP/CFT)', paes: 'Lectora + M1 + Historia (algunas ingenierías comerciales piden M2).' },
+    C: { title: 'Finanzas, Contabilidad, Logística y Sistemas', uni: 'Contador Auditor, Ingeniería en Información y Control de Gestión, Estadística', tp: 'Contabilidad General, Logística y Operaciones, Administración Pública Técnica (IP/CFT)', paes: 'Lectora + M1 + Historia o Ciencias.' }
+  };
+
+  const EXPLORE_ONLINE = [
+    { badge: 'U. de Chile · Online', title: 'UAbierta — Cursos gratuitos', desc: 'Cursos 100% online, asincrónicos y sin requisitos previos en ciencia, salud mental, artes y sociedad.', url: 'https://www.uabierta.uchile.cl/' },
+    { badge: 'USM · 3° y 4° medio', title: 'Aprende USM', desc: 'Cursos gratuitos online de nivelación científica y preparación para todo Chile.', url: 'https://aprende.usm.cl/' },
+    { badge: 'SENCE · Desde 16 años', title: 'Cursos en Línea (eClass / SENCE)', desc: 'Rutas online gratuitas de inglés y habilidades digitales (algunas líneas piden +18 años y ClaveÚnica).', url: 'https://sence.gob.cl/node/13900' },
+    { badge: 'BiblioRedes · Todo Chile', title: 'Cursos virtuales y lenguas originarias', desc: 'Cursos gratuitos asincrónicos (ofimática, inclusión y lengua Rapa Nui).', url: 'https://www.patrimoniocultural.gob.cl/noticias/abren-inscripciones-para-cursos-en-linea-de-biblioredes' }
+  ];
+
+  const EXPLORE_REGIONS = [
+    { badge: '16 Centros · Arica a Porvenir', title: 'Cecrea (Ministerio de las Culturas)', desc: 'Laboratorios presenciales gratuitos de circo, teatro, cocina, podcast, ciencia y artes (7 a 19 años).', url: 'https://cecrea.cultura.gob.cl/actividades/' },
+    { badge: 'Todo Chile · Municipios', title: 'IND — Talleres deportivos gratuitos', desc: 'Actividades físicas y deportivas gratuitas por región y comuna (incluye Parque Estadio Nacional y Chile se Mueve).', url: 'https://ind.cl/actividades-deportivas-gratuitas/' },
+    { badge: 'Por región y comuna', title: 'SENCE — Buscador Elige Tu Curso', desc: 'Filtra cursos gratuitos presenciales u online en tu comuna: idiomas, gastronomía, artesanía e informática.', url: 'https://eligetucurso.sence.cl/' },
+    { badge: 'Santiago + Regiones', title: 'EdV U. de Chile / PACE / Preu RM', desc: 'EdV (presencial en Santiago y online en regiones), PACE en liceos públicos del país y Preuniversitarios en Red en los 52 municipios RM.', url: 'https://www.edv.uchile.cl/cursos/' }
+  ];
+
+  const vocState = { block: 0, answers: {}, exploreTab: 'online' };
+
+  function openVocationalScreen(targetId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('is-active'));
+    document.getElementById(targetId)?.classList.add('is-active');
+    document.body.classList.add('mode-active', 'theme-vocational');
+    const backBtn = document.getElementById('btn-back-home');
+    if (backBtn) backBtn.style.display = 'inline-flex';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderVocBlock(direction) {
+    const block = VOC_BLOCKS[vocState.block];
+    const card = document.getElementById('voc-block-card');
+    const listEl = document.getElementById('voc-questions-container');
+    if (!block || !card || !listEl) return;
+
+    document.getElementById('voc-block-kicker').textContent = `Bloque ${vocState.block + 1} de 4`;
+    document.getElementById('voc-block-title').textContent = block.name;
+    document.getElementById('voc-block-subtitle').textContent = block.subtitle;
+    document.getElementById('voc-inline-error')?.classList.remove('is-visible');
+
+    card.classList.remove('anim-enter-next', 'anim-enter-prev');
+    void card.offsetWidth;
+    if (direction === 'next') card.classList.add('anim-enter-next');
+    if (direction === 'prev') card.classList.add('anim-enter-prev');
+
+    listEl.innerHTML = '';
+    block.questions.forEach((q) => {
+      const item = document.createElement('div');
+      item.className = 'question-item' + (vocState.answers[q.id] !== undefined ? ' is-answered' : '');
+      item.id = `vq-item-${q.id}`;
+      const header = document.createElement('div');
+      header.className = 'question-header';
+      header.innerHTML = `<p class="question-text">${q.text}</p><span class="question-status-badge">${vocState.answers[q.id] !== undefined ? 'Respondida' : 'Pendiente'}</span>`;
+      item.appendChild(header);
+
+      const rows = document.createElement('div');
+      rows.className = 'rows-list';
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'row-option-btn' + (vocState.answers[q.id] === idx ? ' is-selected' : '');
+        btn.innerHTML = `<span class="row-letter">${opt.letter}</span><span class="row-text">${opt.label}</span>`;
+        btn.addEventListener('click', () => {
+          vocState.answers[q.id] = idx;
+          rows.querySelectorAll('.row-option-btn').forEach((b, i) => b.classList.toggle('is-selected', i === idx));
+          item.classList.add('is-answered');
+          item.classList.remove('needs-attention');
+          item.querySelector('.question-status-badge').textContent = 'Respondida';
+          document.getElementById('voc-inline-error')?.classList.remove('is-visible');
+          updateVocHud();
+        });
+        rows.appendChild(btn);
+      });
+      item.appendChild(rows);
+      listEl.appendChild(item);
+    });
+    updateVocHud();
+  }
+
+  function updateVocHud() {
+    const totalIds = VOC_BLOCKS.flatMap(b => b.questions.map(q => q.id));
+    const answered = totalIds.filter(id => vocState.answers[id] !== undefined).length;
+    const step = vocState.block + 1;
+    document.getElementById('voc-hud-step-pill').textContent = `Paso ${step} de 4`;
+    document.getElementById('voc-hud-answered-count').textContent = `${answered} de 15 respondidas`;
+    document.getElementById('voc-bottom-block-name').textContent = `Bloque ${step} de 4 · ${VOC_BLOCKS[vocState.block].name}`;
+    document.querySelectorAll('#voc-progressbar .pixel-progress-seg').forEach((seg, idx) => {
+      seg.classList.toggle('is-done', idx < vocState.block);
+      seg.classList.toggle('is-current', idx === vocState.block);
+    });
+    document.getElementById('btn-voc-prev').disabled = vocState.block === 0;
+    document.getElementById('btn-voc-next').textContent = vocState.block === 3 ? 'Ver mi perfil vocacional' : 'Siguiente';
+  }
+
+  function computeVocational() {
+    const scores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+    let neutralCount = 0;
+    VOC_BLOCKS.slice(0, 3).forEach(b => b.questions.forEach(q => {
+      const idx = vocState.answers[q.id];
+      const opt = idx !== undefined ? q.options[idx] : null;
+      if (!opt || opt.riasec === 'N') neutralCount++;
+      else if (scores[opt.riasec] !== undefined) scores[opt.riasec] += 25;
+    }));
+    const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+    const maxScore = sorted[1];
+    const isExploring = neutralCount >= 4 || maxScore <= 25;
+    const getLabel = (qId) => {
+      const idx = vocState.answers[qId];
+      for (const b of VOC_BLOCKS) {
+        const q = b.questions.find(x => x.id === qId);
+        if (q && idx !== undefined && q.options[idx]) return q.options[idx].label;
+      }
+      return '';
+    };
+    return {
+      scores, sorted, isExploring,
+      topCode: sorted.slice(0, 3).map(x => x).join(''),
+      prefs: { time: getLabel('v11'), route: getLabel('v12'), modality: getLabel('v13'), funding: getLabel('v14'), paes: getLabel('v15') }
+    };
+  }
+
+  function renderExploreGrid() {
+    const grid = document.getElementById('explore-grid');
+    if (!grid) return;
+    const list = vocState.exploreTab === 'online' ? EXPLORE_ONLINE : EXPLORE_REGIONS;
+    grid.innerHTML = list.map(c => `
+      <article class="explore-card">
+        <span class="other-test-badge">${c.badge}</span>
+        <h3 class="plan-card-title">${c.title}</h3>
+        <p class="plan-card-body">${c.desc}</p>
+        <a class="voc-link-btn" href="${c.url}" target="_blank" rel="noopener noreferrer" style="margin-top: auto;">Ir al sitio oficial</a>
+      </article>
+    `).join('');
+  }
+
+  function renderVocResults() {
+    const res = computeVocational();
+    const top1 = res.sorted;
+    const top2 = res.sorted[1];
+    document.getElementById('voc-kpi-top1').textContent = RIASEC_META[top1].name.split(' (');
+    document.getElementById('voc-kpi-top2').textContent = RIASEC_META[top2].name.split(' (');
+    document.getElementById('voc-kpi-mode').textContent = res.isExploring ? 'Exploración activa' : `Perfil ${res.topCode}`;
+
+    document.getElementById('voc-bajada').innerHTML = res.isExploring
+      ? `Marcaste varias opciones abiertas o parejas: <strong>es totalmente válido no tenerlo claro aún</strong>. En lugar de forzar una carrera única, te activamos una guía práctica para <em>probar experiencias reales gratis</em> y conocer mallas antes de elegir.`
+      : `Tus respuestas muestran mayor afinidad hacia <strong>${RIASEC_META[top1].name}</strong> y <em>${RIASEC_META[top2].name}</em>. Úsalo como brújula orientativa para revisar mallas reales, conversar con estudiantes y comparar rutas universitarias y técnico-profesionales.`;
+
+    document.getElementById('riasec-bars-grid').innerHTML = res.sorted.map(([k, val], idx) => `
+      <div class="riasec-bar-row ${idx < 2 && val > 0 ? 'is-top' : ''}">
+        <div class="riasec-bar-head"><span>${RIASEC_META[k].name}</span><span>${Math.min(100, val)}%</span></div>
+        <div class="dim-meter-track" style="height: 14px;"><div class="dim-meter-fill" style="width: ${Math.min(100, val)}%;"></div></div>
+        <p style="margin:0; font-size:0.86rem; color: var(--on-surface-variant);">${RIASEC_META[k].desc}</p>
+      </div>
+    `).join('');
+
+    const keysToShow = res.isExploring ? ['R', 'I', 'A', 'S'] : [top1, top2, res.sorted[2]];
+    document.getElementById('voc-routes-subtitle').textContent = res.isExploring
+      ? 'Como estás en etapa de exploración, elige 3 a 5 alternativas para investigar sus mallas reales:'
+      : `Familias vinculadas a tus áreas más altas (${res.prefs.time || 'todas las duraciones'}):`;
+
+    document.getElementById('voc-routes-grid').innerHTML = keysToShow.map(k => {
+      const r = ROUTE_CATALOG[k];
+      return `
+        <article class="voc-route-card">
+          <span class="other-test-badge">Área ${k}</span>
+          <h3 class="plan-card-title">${r.title}</h3>
+          <p class="plan-card-body"><strong>Rutas universitarias:</strong> ${r.uni}</p>
+          <p class="plan-card-body"><strong>Rutas IP / CFT / Oficios:</strong> ${r.tp}</p>
+          <p class="plan-card-body"><strong>Pruebas PAES frecuentes:</strong> ${r.paes}</p>
+        </article>
+      `;
+    }).join('');
+
+    document.getElementById('voc-funding-note').innerHTML = `
+      <strong>Sobre becas, gratuidad y transparencia:</strong> Ninguna preferencia económica te cierra puertas aquí: existen instituciones adscritas a gratuidad y también universidades o IP privados sin gratuidad que ofrecen <strong>becas internas de hasta el 100%</strong> según puntaje PAES, NEM o evaluación socioeconómica. Separa siempre los <strong>datos oficiales verificables</strong> (aranceles, duración real, empleabilidad e ingresos en MiFuturo.cl, requisitos en DEMRE y admisión TP/U en Acceso Mineduc) de las <strong>experiencias subjetivas</strong> que cuentan estudiantes en redes como TikTok o Instagram.
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+        <a class="voc-link-btn" href="https://www.mifuturo.cl/" target="_blank" rel="noopener noreferrer">MiFuturo.cl (+10.000 carreras)</a>
+        <a class="voc-link-btn" href="https://demre.cl/" target="_blank" rel="noopener noreferrer">DEMRE (Pruebas PAES)</a>
+        <a class="voc-link-btn" href="https://acceso.mineduc.cl/" target="_blank" rel="noopener noreferrer">Acceso Mineduc (U / TP / PACE)</a>
+      </div>
+    `;
+
+    renderExploreGrid();
+    setupScrollReveal();
+    if (currentUser) loadVocationalHistory();
+  }
+
+  let pendingVocSaveAfterAuth = false;
+
+  async function loadVocationalHistory() {
+    const sec = document.getElementById('voc-history-section');
+    const listEl = document.getElementById('voc-history-list');
+    if (!sbClient || !currentUser || !sec || !listEl) return;
+    const { data, error } = await sbClient.from('vocational_results').select('*').order('created_at', { ascending: false }).limit(10);
+    if (error) return;
+    sec.style.display = 'grid';
+    if (!data || data.length === 0) {
+      listEl.innerHTML = '<p style="margin:0; color: var(--on-surface-variant);">Aún no tienes perfiles vocacionales guardados.</p>';
+      return;
+    }
+    listEl.innerHTML = data.map(row => {
+      const d = new Date(row.created_at).toLocaleDateString('es-CL', { day: '2-digit', month: 'short', year: 'numeric' });
+      return `<div class="history-row"><div><div class="history-meta">${d}${row.nickname ? ' · ' + row.nickname : ''}</div><div class="history-scores">Perfil: ${row.is_exploring ? 'Exploración activa' : row.top_code} · R:${row.score_r} I:${row.score_i} A:${row.score_a} S:${row.score_s} E:${row.score_e} C:${row.score_c}</div></div></div>`;
+    }).join('');
+  }
+
+  async function saveVocationalToCloud() {
+    const fb = document.getElementById('voc-feedback-msg');
+    if (!sbClient || !currentUser) return;
+    const res = computeVocational();
+    const nick = document.getElementById('anon-nickname')?.value.trim() || null;
+    const { error } = await sbClient.from('vocational_results').insert([{
+      user_id: currentUser.id, nickname: nick,
+      score_r: res.scores.R, score_i: res.scores.I, score_a: res.scores.A,
+      score_s: res.scores.S, score_e: res.scores.E, score_c: res.scores.C,
+      top_code: res.topCode, is_exploring: res.isExploring,
+      pref_time: res.prefs.time, pref_route: res.prefs.route,
+      pref_modality: res.prefs.modality, pref_funding: res.prefs.funding, pref_paes: res.prefs.paes
+    }]);
+    if (fb) fb.textContent = error ? 'No se pudo guardar en la nube.' : '¡Perfil vocacional guardado en tu historial!';
+    if (!error) await loadVocationalHistory();
+  }
+
+  function initVocationalModule() {
+    setupScrollReveal();
+    document.getElementById('btn-start-vocational')?.addEventListener('click', () => {
+      openVocationalScreen('screen-vocational');
+      renderVocBlock('none');
+    });
+    document.getElementById('btn-back-home')?.addEventListener('click', () => {
+      document.getElementById('screen-vocational')?.classList.remove('is-active');
+      document.getElementById('screen-voc-results')?.classList.remove('is-active');
+      document.body.classList.remove('theme-vocational');
+    });
+    document.getElementById('btn-start-check')?.addEventListener('click', () => {
+      document.getElementById('screen-vocational')?.classList.remove('is-active');
+      document.getElementById('screen-voc-results')?.classList.remove('is-active');
+      document.body.classList.remove('theme-vocational');
+    });
+    document.getElementById('btn-voc-prev')?.addEventListener('click', () => {
+      if (vocState.block > 0) { vocState.block--; renderVocBlock('prev'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    });
+    document.getElementById('btn-voc-next')?.addEventListener('click', () => {
+      const block = VOC_BLOCKS[vocState.block];
+      const missing = block.questions.filter(q => vocState.answers[q.id] === undefined);
+      if (missing.length > 0) {
+        const err = document.getElementById('voc-inline-error');
+        if (err) { err.textContent = `Te falta responder ${missing.length} pregunta${missing.length > 1 ? 's' : ''} para continuar.`; err.classList.add('is-visible'); }
+        missing.forEach(q => document.getElementById(`vq-item-${q.id}`)?.classList.add('needs-attention'));
+        document.getElementById(`vq-item-${missing.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      if (vocState.block < 3) { vocState.block++; renderVocBlock('next'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      else { openVocationalScreen('screen-voc-results'); renderVocResults(); }
+    });
+    document.getElementById('tab-exp-online')?.addEventListener('click', () => {
+      vocState.exploreTab = 'online';
+      document.getElementById('tab-exp-online')?.classList.add('is-active');
+      document.getElementById('tab-exp-region')?.classList.remove('is-active');
+      renderExploreGrid();
+    });
+    document.getElementById('tab-exp-region')?.addEventListener('click', () => {
+      vocState.exploreTab = 'region';
+      document.getElementById('tab-exp-region')?.classList.add('is-active');
+      document.getElementById('tab-exp-online')?.classList.remove('is-active');
+      renderExploreGrid();
+    });
+    document.getElementById('btn-voc-repeat')?.addEventListener('click', () => {
+      vocState.answers = {}; vocState.block = 0;
+      openVocationalScreen('screen-vocational'); renderVocBlock('none');
+    });
+    document.getElementById('btn-voc-save-cloud')?.addEventListener('click', async () => {
+      if (currentUser) await saveVocationalToCloud();
+      else { pendingVocSaveAfterAuth = true; openAuthModal(false); }
+    });
+    if (sbClient) {
+      sbClient.auth.onAuthStateChange((_ev, sess) => {
+        if (sess?.user && pendingVocSaveAfterAuth) {
+          pendingVocSaveAfterAuth = false;
+          currentUser = sess.user;
+          saveVocationalToCloud();
+        }
+      });
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', initVocationalModule);
       document.addEventListener('DOMContentLoaded', initSupabaseAuth);
       
       document.addEventListener('DOMContentLoaded', initApp);
