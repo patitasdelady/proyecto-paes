@@ -4264,10 +4264,10 @@
           antPill.textContent = antGap > 0 ? `Brecha de ${antGap} nivel${antGap > 1 ? 'es' : ''}` : `Meta alineada`;
           antPill.classList.toggle('is-aligned', antGap <= 0);
         }
-        if (antBridge) {
-          antBridge.textContent = antGap > 0
-            ? `Puente recomendado: no intentes saltar todo de una vez; adelanta tu primer repaso 2 días antes de lo habitual durante la próxima semana.`
-            : `Tu hábito actual ya está a la altura de tu meta de anticipación. Mantén bloques breves para conservar esa ventaja.`;
+       if (antBridge) {
+          antBridge.innerHTML = antGap > 0
+            ? `<strong>Siguiente paso:</strong> no cambies todo de golpe; <em>adelanta tu primer repaso 2 días antes</em> esta semana.`
+            : `<strong>¡Vas al día!</strong> Tu hábito ya calza con tu meta; <em>mantén bloques cortos</em> para sostenerlo.`;
         }
 
         const p2Text = document.getElementById('gap-p2-text');
@@ -4284,9 +4284,9 @@
           orgPill.classList.toggle('is-aligned', orgGap <= 0);
         }
         if (orgBridge) {
-          orgBridge.textContent = orgGap > 0
-            ? `Puente recomendado: elige solo 2 materias al día y trabaja bloques cortos alternados antes de armar un calendario complejo.`
-            : `Tu organización actual ya acompaña bien la forma en que quieres trabajar tus semanas con múltiples pruebas.`;
+          orgBridge.innerHTML = orgGap > 0
+            ? `<strong>Siguiente paso:</strong> parte con <em>solo 2 materias al día</em> en bloques cortos antes de armar un horario largo.`
+            : `<strong>Buen ritmo:</strong> tu organización actual <em>ya acompaña bien</em> tus semanas con varias pruebas.`;
         }
 
         setupScrollReveal();
