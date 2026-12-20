@@ -1732,28 +1732,39 @@
       color: var(--on-warm-ochre);
     }
 
-    .gap-pill.is-aligned {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      border-color: var(--primary);
-    }
+ .gap-pill {
+   font-family: var(--font-label);
+   font-size: 0.72rem;
+   font-weight: 700;
+   padding: 0.25rem 0.65rem;
+   border-radius: var(--rounded);
+   border: 2px solid var(--tertiary);
+   background: var(--tertiary-container);
+   color: var(--on-tertiary-container);
+ }
 
-    .gap-compare-rows {
-      display: grid;
-      gap: var(--space-sm);
-    }
+ .gap-pill.is-aligned {
+   background: var(--tertiary);
+   color: #ffffff;
+   border-color: var(--tertiary-hover);
+ }
 
-    .gap-row {
-      padding: 0.65rem 0.85rem;
-      background: var(--surface-container-low);
-      border: 2px solid var(--outline-variant);
-      border-radius: var(--rounded);
-    }
+ .gap-compare-rows {
+   display: grid;
+   gap: var(--space-sm);
+ }
 
-    .gap-row.is-goal {
-      background: var(--primary-container);
-      border-color: var(--primary);
-    }
+ .gap-row {
+   padding: 0.65rem 0.85rem;
+   background: var(--surface-container-low);
+   border: 2px solid var(--outline-variant);
+   border-radius: var(--rounded);
+ }
+
+ .gap-row.is-goal {
+   background: var(--tertiary-container);
+   border-color: var(--tertiary);
+ }
 
     .gap-row-label {
       font-family: var(--font-label);
