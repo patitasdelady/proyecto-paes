@@ -5548,7 +5548,7 @@
     };
     return {
       scores, sorted, isExploring,
-      topCode: sorted.slice(0, 3).map(x => x).join(''),
+      topCode: sorted.slice(0, 3).map(x => x[0]).join(''),
       prefs: { time: getLabel('v11'), route: getLabel('v12'), modality: getLabel('v13'), funding: getLabel('v14'), paes: getLabel('v15') }
     };
   }
