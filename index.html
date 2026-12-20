@@ -2609,6 +2609,206 @@
       padding: 0.28rem 0.55rem;
       white-space: nowrap;
     }  
+
+      /* ======================================================
+       TUS 6 ÁREAS DE INTERÉS: ANILLO CON MARTINA PENSATIVA
+       ====================================================== */
+    .riasec-constellation {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: stretch;
+      margin-top: var(--space-md);
+    }
+
+    .riasec-mini-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: var(--space-md);
+      background: var(--surface-card-opaque);
+      border: 2px solid var(--outline-dark);
+      border-radius: var(--rounded);
+      box-shadow: var(--pixel-bevel), 3px 3px 0 var(--outline-variant);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro);
+    }
+
+    .riasec-mini-card:hover,
+    .riasec-mini-card.is-open {
+      transform: translateY(-2px);
+      box-shadow: var(--pixel-shadow-sm);
+    }
+
+    .riasec-mini-card.is-top {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: 3px 3px 0 var(--primary);
+    }
+
+    .riasec-mini-card.is-top2 {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      box-shadow: 3px 3px 0 var(--tertiary);
+    }
+
+    /* Posición simétrica 2 - 2 - 2 en PC / Tablet horizontal */
+    .riasec-pos-0 { grid-column: 1 / 4; grid-row: 1; }
+    .riasec-pos-1 { grid-column: 4 / 7; grid-row: 1; }
+    .riasec-pos-2 { grid-column: 1 / 3; grid-row: 2; }
+    .riasec-martina-hub { grid-column: 3 / 5; grid-row: 2; }
+    .riasec-pos-3 { grid-column: 5 / 7; grid-row: 2; }
+    .riasec-pos-4 { grid-column: 1 / 4; grid-row: 3; }
+    .riasec-pos-5 { grid-column: 4 / 7; grid-row: 3; }
+
+    .riasec-mini-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .riasec-mini-id {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .riasec-mini-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-dark);
+      border-radius: var(--rounded);
+    }
+
+    .riasec-mini-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.2;
+      color: var(--display-ink);
+    }
+
+    .riasec-mini-pct {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .riasec-mini-card.is-top2 .riasec-mini-pct {
+      color: var(--tertiary);
+    }
+
+    .riasec-mini-desc {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows var(--dur-short) var(--ease-out), opacity var(--dur-short);
+    }
+
+    .riasec-mini-desc-inner {
+      overflow: hidden;
+      font-size: 0.84rem;
+      line-height: 1.42;
+      color: var(--on-surface-variant);
+    }
+
+    .riasec-mini-card:hover .riasec-mini-desc,
+    .riasec-mini-card:focus-visible .riasec-mini-desc,
+    .riasec-mini-card.is-open .riasec-mini-desc {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .riasec-mini-hint {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      color: var(--on-surface-variant);
+      opacity: 0.8;
+    }
+
+    /* Cuadro central de Martina pensativa */
+    .riasec-martina-hub {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 3px solid var(--outline-dark);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--pixel-bevel), var(--pixel-shadow-sm);
+      text-align: center;
+    }
+
+    .riasec-martina-frame {
+      width: 92px;
+      height: 98px;
+      background: var(--tertiary-container);
+      border: 2px solid var(--outline-dark);
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-top: 4px;
+    }
+
+    /* Vista Celular + Tablet vertical (Martina arriba + grilla 2x3) */
+    @media (max-width: 900px) {
+      .riasec-constellation {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-sm);
+      }
+
+      .riasec-pos-0, .riasec-pos-1, .riasec-pos-2,
+      .riasec-pos-3, .riasec-pos-4, .riasec-pos-5 {
+        grid-column: auto;
+        grid-row: auto;
+      }
+
+      .riasec-martina-hub {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        flex-direction: row;
+        justify-content: center;
+        padding: var(--space-sm) var(--space-md);
+      }
+
+      .riasec-martina-frame {
+        width: 72px;
+        height: 76px;
+        flex-shrink: 0;
+      }
+
+      .riasec-martina-frame svg {
+        width: 64px;
+        height: 68px;
+      }
+
+      .riasec-mini-card {
+        padding: 0.75rem;
+      }
+
+      .riasec-mini-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .riasec-mini-name {
+        font-size: 0.88rem;
+      }
+    }  
   </style>
 </head>
 <body>
