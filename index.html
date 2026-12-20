@@ -4817,56 +4817,56 @@
         });
       }
 
-        /* ======================================================
-     TEST VOCACIONAL (15 Preguntas, RIASEC + Exploración)
+  /* ======================================================
+     TEST VOCACIONAL (P1–P15, Formatos Variados + Carrusel)
      ====================================================== */
   const VOC_BLOCKS = [
     {
       id: 'vb1',
-      name: 'Tus intereses (RIASEC)',
+      name: 'Tus intereses',
       subtitle: 'Lo que te despierta curiosidad. Si no lo sabes aún, elige la opción abierta.',
       questions: [
         {
-          id: 'v1', type: 'rows',
-          text: 'V1. Si tuvieras una tarde libre para meterte en un proyecto por puro gusto, ¿qué elegirías?',
+          id: 'v1', type: 'hotbar',
+          text: 'P1. Si tuvieras una tarde libre para meterte en un proyecto por puro gusto, ¿qué elegirías?',
           options: [
-            { letter: 'A', riasec: 'R', label: 'Armar, reparar o hacer algo práctico con las manos o el cuerpo' },
-            { letter: 'B', riasec: 'I', label: 'Investigar cómo funciona un fenómeno, dato o tecnología' },
-            { letter: 'C', riasec: 'A', label: 'Crear algo visual, musical, audiovisual o escrito' },
-            { letter: 'D', riasec: 'S', label: 'Acompañar, enseñar o ayudar a otras personas' },
+            { letter: 'A', riasec: 'R', icon: 'brick', keyword: 'Práctico', label: 'Armar, reparar o hacer algo práctico con las manos o el cuerpo' },
+            { letter: 'B', riasec: 'I', icon: 'magnify', keyword: 'Investigar', label: 'Investigar cómo funciona un fenómeno, dato o tecnología' },
+            { letter: 'C', riasec: 'A', icon: 'spark', keyword: 'Crear', label: 'Crear algo visual, musical, audiovisual o escrito' },
+            { letter: 'D', riasec: 'S', icon: 'compass', keyword: 'Acompañar', label: 'Acompañar, enseñar o ayudar a otras personas' },
             { letter: 'E', riasec: 'N', label: 'Aún no lo sé / No lo he probado' }
           ]
         },
         {
-          id: 'v2', type: 'rows',
-          text: 'V2. Si te tocara aportar en una actividad de tu curso o grupo, ¿qué rol te saldría más natural?',
+          id: 'v2', type: 'grid2x2_icons',
+          text: 'P2. Si te tocara aportar en una actividad de tu curso o grupo, ¿qué rol te saldría más natural?',
           options: [
-            { letter: 'A', riasec: 'C', label: 'Ordenar listas, presupuestos, horarios y detalles' },
-            { letter: 'B', riasec: 'E', label: 'Coordinar al equipo, proponer metas y convencer' },
-            { letter: 'C', riasec: 'A', label: 'Diseñar el afiche, la estética o la idea creativa' },
-            { letter: 'D', riasec: 'S', label: 'Explicar o guiar a quienes van más atrás' },
+            { letter: 'A', riasec: 'C', icon: 'calendar', title: 'Organizar', label: 'Ordenar listas, presupuestos, horarios y detalles' },
+            { letter: 'B', riasec: 'E', icon: 'rocket', title: 'Liderar', label: 'Coordinar al equipo, proponer metas y convencer' },
+            { letter: 'C', riasec: 'A', icon: 'marker', title: 'Diseñar', label: 'Diseñar el afiche, la estética o la idea creativa' },
+            { letter: 'D', riasec: 'S', icon: 'book', title: 'Guiar', label: 'Explicar o guiar a quienes van más atrás' },
             { letter: 'E', riasec: 'N', label: 'Aún no lo sé' }
           ]
         },
         {
-          id: 'v3', type: 'rows',
-          text: 'V3. ¿Qué tipo de contenido te atrapa más cuando ves videos o lees por gusto?',
+          id: 'v3', type: 'grid2x2_clean',
+          text: 'P3. ¿Qué tipo de contenido te atrapa más cuando ves videos o lees por gusto?',
           options: [
-            { letter: 'A', riasec: 'I', label: 'Ciencia, misterios, programación o análisis profundo' },
-            { letter: 'B', riasec: 'R', label: 'Oficios, mecánica, cocina, deporte o naturaleza' },
-            { letter: 'C', riasec: 'E', label: 'Emprendimiento, debates, leyes o actualidad' },
-            { letter: 'D', riasec: 'A', label: 'Arte, diseño, música, cine o escritura' },
+            { letter: 'A', riasec: 'I', title: 'Ciencia y análisis', label: 'Ciencia, misterios, programación o análisis profundo' },
+            { letter: 'B', riasec: 'R', title: 'Oficios y terreno', label: 'Oficios, mecánica, cocina, deporte o naturaleza' },
+            { letter: 'C', riasec: 'E', title: 'Actualidad y gestión', label: 'Emprendimiento, debates, leyes o actualidad' },
+            { letter: 'D', riasec: 'A', title: 'Arte y expresión', label: 'Arte, diseño, música, cine o escritura' },
             { letter: 'E', riasec: 'N', label: 'Veo de todo un poco / Aún no lo sé' }
           ]
         },
         {
-          id: 'v4', type: 'rows',
-          text: 'V4. ¿Qué tarea sentirías más llevadera durante 2 horas seguidas?',
+          id: 'v4', type: 'reveal_cards',
+          text: 'P4. ¿Qué tarea sentirías más llevadera durante 2 horas seguidas?',
           options: [
-            { letter: 'A', riasec: 'C', label: 'Ordenar planillas, datos, cuentas o archivos con precisión' },
-            { letter: 'B', riasec: 'I', label: 'Hacer experimentos, buscar patrones o resolver enigmas lógicos' },
-            { letter: 'C', riasec: 'S', label: 'Escuchar, cuidar, enseñar o trabajar con grupos humanos' },
-            { letter: 'D', riasec: 'R', label: 'Construir, operar herramientas o moverme en terreno' },
+            { letter: 'A', riasec: 'C', icon: 'checklist', title: 'Orden y cifras', label: 'Ordenar planillas, datos, cuentas o archivos con precisión' },
+            { letter: 'B', riasec: 'I', icon: 'gem', title: 'Enigmas y datos', label: 'Hacer experimentos, buscar patrones o resolver enigmas lógicos' },
+            { letter: 'C', riasec: 'S', icon: 'balance', title: 'Personas', label: 'Escuchar, cuidar, enseñar o trabajar con grupos humanos' },
+            { letter: 'D', riasec: 'R', icon: 'desk', title: 'Construir y operar', label: 'Construir, operar herramientas o moverme en terreno' },
             { letter: 'E', riasec: 'N', label: 'No lo he probado suficiente para saberlo' }
           ]
         }
@@ -4874,23 +4874,23 @@
     },
     {
       id: 'vb2',
-      name: 'Entorno y valores',
-      subtitle: 'Cómo te imaginas tu día a día y qué valoras más al trabajar.',
+      name: 'Entorno y propósito',
+      subtitle: 'Cómo te imaginas tu día a día y cuál es tu prioridad al elegir qué estudiar.',
       questions: [
         {
-          id: 'v5', type: 'rows',
-          text: 'V5. ¿En qué ambiente te imaginas trabajando más cómodo/a?',
+          id: 'v5', type: 'grid2x2_icons',
+          text: 'P5. ¿En qué ambiente te imaginas trabajando más cómodo/a?',
           options: [
-            { letter: 'A', riasec: 'R', label: 'Taller, terreno, obra o al aire libre' },
-            { letter: 'B', riasec: 'A', label: 'Estudio creativo o espacio flexible' },
-            { letter: 'C', riasec: 'S', label: 'Sala, clínica, comunidad o trato directo con público' },
-            { letter: 'D', riasec: 'C', label: 'Oficina ordenada, laboratorio o entorno digital estructurado' },
+            { letter: 'A', riasec: 'R', icon: 'mountain', title: 'Taller o aire libre', label: 'Taller, terreno, obra o al aire libre' },
+            { letter: 'B', riasec: 'A', icon: 'lamp', title: 'Estudio flexible', label: 'Estudio creativo o espacio flexible' },
+            { letter: 'C', riasec: 'S', icon: 'compass', title: 'Trato con público', label: 'Sala, clínica, comunidad o trato directo con público' },
+            { letter: 'D', riasec: 'C', icon: 'desk', title: 'Oficina o laboratorio', label: 'Oficina ordenada, laboratorio o entorno digital estructurado' },
             { letter: 'E', riasec: 'N', label: 'No estoy seguro/a aún' }
           ]
         },
         {
           id: 'v6', type: 'rows',
-          text: 'V6. ¿Qué te importa más lograr con lo que estudies?',
+          text: 'P6. ¿Cuál es tu prioridad o propósito al elegir qué estudiar?',
           options: [
             { letter: 'A', riasec: 'C', label: 'Estabilidad, reglas claras y orden' },
             { letter: 'B', riasec: 'S', label: 'Impacto directo y apoyo a otras personas' },
@@ -4900,13 +4900,13 @@
           ]
         },
         {
-          id: 'v7', type: 'rows',
-          text: 'V7. ¿Cómo prefieres que sea tu rutina diaria?',
+          id: 'v7', type: 'hotbar',
+          text: 'P7. ¿Cómo prefieres que sea tu rutina diaria?',
           options: [
-            { letter: 'A', riasec: 'C', label: 'Predecible, con pasos claros y organizados' },
-            { letter: 'B', riasec: 'E', label: 'Cambiante, con desafíos de gestión y acuerdos' },
-            { letter: 'C', riasec: 'I', label: 'Resolviendo problemas técnicos o científicos complejos' },
-            { letter: 'D', riasec: 'R', label: 'Práctica, viendo resultados concretos y tangibles' },
+            { letter: 'A', riasec: 'C', icon: 'calendar', keyword: 'Predecible', label: 'Predecible, con pasos claros y organizados' },
+            { letter: 'B', riasec: 'E', icon: 'split', keyword: 'Cambiante', label: 'Cambiante, con desafíos de gestión y acuerdos' },
+            { letter: 'C', riasec: 'I', icon: 'abacus', keyword: 'Compleja', label: 'Resolviendo problemas técnicos o científicos complejos' },
+            { letter: 'D', riasec: 'R', icon: 'brick', keyword: 'Tangible', label: 'Práctica, viendo resultados concretos y tangibles' },
             { letter: 'E', riasec: 'N', label: 'No sé qué prefiero todavía' }
           ]
         }
@@ -4918,19 +4918,19 @@
       subtitle: 'Qué desafíos sostendrías y cómo reaccionas ante lo que aún no conoces.',
       questions: [
         {
-          id: 'v8', type: 'rows',
-          text: 'V8. ¿Qué tipo de desafío académico o práctico estarías dispuesto/a a sostener varios años?',
+          id: 'v8', type: 'staircase',
+          text: 'P8. ¿Qué tipo de desafío académico o práctico estarías dispuesto/a a sostener varios años?',
           options: [
-            { letter: 'A', riasec: 'R', label: 'Aprender haciendo en práctica directa y terreno' },
-            { letter: 'B', riasec: 'A', label: 'Lectura intensa, redacción, creación o argumentación' },
-            { letter: 'C', riasec: 'I', label: 'Cálculo, fórmulas, laboratorio y análisis lógico' },
-            { letter: 'D', riasec: 'S', label: 'Trabajo continuo con personas y situaciones emocionales' },
+            { letter: 'A', riasec: 'R', level: 1, label: 'Aprender haciendo en práctica directa y terreno' },
+            { letter: 'B', riasec: 'A', level: 2, label: 'Lectura intensa, redacción, creación o argumentación' },
+            { letter: 'C', riasec: 'I', level: 3, label: 'Cálculo, fórmulas, laboratorio y análisis lógico' },
+            { letter: 'D', riasec: 'S', level: 4, label: 'Trabajo continuo con personas y situaciones emocionales' },
             { letter: 'E', riasec: 'N', label: 'Aún no sé cuál sostendría mejor' }
           ]
         },
         {
-          id: 'v9', type: 'rows',
-          text: 'V9. Cuando un tema difícil no te sale a la primera, ¿qué suele pasarte?',
+          id: 'v9', type: 'slider',
+          text: 'P9. Cuando un tema difícil no te sale a la primera, ¿qué suele pasarte?',
           options: [
             { letter: 'A', riasec: 'N', label: 'Suelo evitarlo y cambiar de tema' },
             { letter: 'B', riasec: 'S', label: 'Me frustra, pero lo intento si alguien me guía' },
@@ -4939,13 +4939,13 @@
           ]
         },
         {
-          id: 'v10', type: 'rows',
-          text: 'V10. Si un área te llama la atención pero nunca la has probado en la práctica, ¿qué haces?',
+          id: 'v10', type: 'grid2x2_clean',
+          text: 'P10. Si un área te llama la atención pero nunca la has probado en la práctica, ¿qué haces?',
           options: [
-            { letter: 'A', riasec: 'C', label: 'Prefiero irme a algo que ya conozco más' },
-            { letter: 'B', riasec: 'E', label: 'Me da duda, pero la probaría en un taller corto' },
-            { letter: 'C', riasec: 'I', label: 'Investigo cómo es el día a día y su malla real' },
-            { letter: 'D', riasec: 'A', label: 'Me animo a experimentarla antes de decidir' }
+            { letter: 'A', riasec: 'C', title: 'Ir a lo conocido', label: 'Prefiero irme a algo que ya conozco más' },
+            { letter: 'B', riasec: 'E', title: 'Probar algo corto', label: 'Me da duda, pero la probaría en un taller corto' },
+            { letter: 'C', riasec: 'I', title: 'Investigar por dentro', label: 'Investigo cómo es el día a día y su malla real' },
+            { letter: 'D', riasec: 'A', title: 'Experimentar antes', label: 'Me animo a experimentarla antes de decidir' }
           ]
         }
       ]
@@ -4953,11 +4953,11 @@
     {
       id: 'vb4',
       name: 'Realidad y rutas posibles',
-      subtitle: 'Contexto chileno: duración, instituciones, jornada y financiamiento (sin cerrar puertas).',
+      subtitle: 'Contexto chileno: duración, instituciones, jornada y financiamiento.',
       questions: [
         {
-          id: 'v11', type: 'rows',
-          text: 'V11. ¿Cuánto tiempo proyectas dedicarle a estudiar después del colegio?',
+          id: 'v11', type: 'slider',
+          text: 'P11. ¿Cuánto tiempo real proyectas dedicarle a estudiar después del colegio?',
           options: [
             { letter: 'A', label: 'Cursos cortos u oficio práctico (meses a 1 año)' },
             { letter: 'B', label: 'Carrera técnica de 2 a 3 años (CFT o IP)' },
@@ -4968,7 +4968,7 @@
         },
         {
           id: 'v12', type: 'rows',
-          text: 'V12. ¿Qué caminos de estudio consideras hoy?',
+          text: 'P12. ¿Qué caminos de estudio consideras hoy?',
           options: [
             { letter: 'A', label: 'Universidad' },
             { letter: 'B', label: 'Instituto Profesional (IP) o Centro de Formación Técnica (CFT)' },
@@ -4977,18 +4977,18 @@
           ]
         },
         {
-          id: 'v13', type: 'rows',
-          text: 'V13. ¿En qué jornada o modalidad te proyectas estudiando?',
+          id: 'v13', type: 'grid2x2_clean',
+          text: 'P13. ¿En qué jornada o modalidad te proyectas estudiando?',
           options: [
-            { letter: 'A', label: 'Diurna presencial' },
-            { letter: 'B', label: 'Vespertina (para compatibilizar con trabajo)' },
-            { letter: 'C', label: 'Híbrida u online' },
-            { letter: 'D', label: 'Aún no lo tengo claro' }
+            { letter: 'A', title: 'Diurna presencial', label: 'Dedicar la jornada de día de forma presencial' },
+            { letter: 'B', title: 'Vespertina', label: 'Estudiar de tarde/noche para compatibilizar con trabajo' },
+            { letter: 'C', title: 'Híbrida u online', label: 'Combinar clases en línea o formato flexible' },
+            { letter: 'D', title: 'Aún no lo defino', label: 'Prefiero dejarlo abierto por ahora' }
           ]
         },
         {
           id: 'v14', type: 'rows',
-          text: 'V14. ¿Qué peso tiene hoy el costo, becas o gratuidad en tu decisión? (Solo informativo: nunca te ocultaremos opciones)',
+          text: 'P14. ¿Qué peso tiene hoy el costo, becas o gratuidad en tu decisión? (Solo informativo: te mostraremos todas las opciones disponibles)',
           options: [
             { letter: 'A', label: 'Necesito gratuidad, beca estatal/interna o arancel bajo sí o sí' },
             { letter: 'B', label: 'Busco buena relación costo-duración y becas posibles' },
@@ -4997,13 +4997,13 @@
           ]
         },
         {
-          id: 'v15', type: 'rows',
-          text: 'V15. ¿Cómo ves hoy tu preparación respecto a las pruebas PAES?',
+          id: 'v15', type: 'reveal_cards',
+          text: 'P15. ¿Cómo ves hoy tu preparación respecto a las pruebas PAES?',
           options: [
-            { letter: 'A', label: 'Prefiero rutas sin PAES (IP/CFT/oficios) o con menor exigencia' },
-            { letter: 'B', label: 'Daré obligatorias (Lectora + M1) y 1 electiva (Ciencias o Historia)' },
-            { letter: 'C', label: 'Apunto a carreras que también piden Matemática 2 (M2)' },
-            { letter: 'D', label: 'Quiero ver todas mis opciones primero antes de definir pruebas' }
+            { letter: 'A', icon: 'compass', title: 'Sin PAES / Menor exigencia', label: 'Prefiero rutas IP, CFT u oficios que no exijan puntaje alto' },
+            { letter: 'B', icon: 'book', title: 'Obligatorias + 1 electiva', label: 'Daré Competencia Lectora + M1 y Ciencias o Historia' },
+            { letter: 'C', icon: 'abacus', title: 'Incluye M2', label: 'Apunto a carreras que también piden Matemática 2 (M2)' },
+            { letter: 'D', icon: 'star', title: 'Ver opciones primero', label: 'Quiero conocer todas mis alternativas antes de definir pruebas' }
           ]
         }
       ]
@@ -5029,20 +5029,20 @@
   };
 
   const EXPLORE_ONLINE = [
-    { badge: 'U. de Chile · Online', title: 'UAbierta — Cursos gratuitos', desc: 'Cursos 100% online, asincrónicos y sin requisitos previos en ciencia, salud mental, artes y sociedad.', url: 'https://www.uabierta.uchile.cl/' },
-    { badge: 'USM · 3° y 4° medio', title: 'Aprende USM', desc: 'Cursos gratuitos online de nivelación científica y preparación para todo Chile.', url: 'https://aprende.usm.cl/' },
-    { badge: 'SENCE · Desde 16 años', title: 'Cursos en Línea (eClass / SENCE)', desc: 'Rutas online gratuitas de inglés y habilidades digitales (algunas líneas piden +18 años y ClaveÚnica).', url: 'https://sence.gob.cl/node/13900' },
-    { badge: 'BiblioRedes · Todo Chile', title: 'Cursos virtuales y lenguas originarias', desc: 'Cursos gratuitos asincrónicos (ofimática, inclusión y lengua Rapa Nui).', url: 'https://www.patrimoniocultural.gob.cl/noticias/abren-inscripciones-para-cursos-en-linea-de-biblioredes' }
+    { badge: 'U. de Chile · Online', title: 'UAbierta — Cursos gratuitos', desc: 'Cursos <strong>100% online</strong>, <em>asincrónicos</em> y sin requisitos previos en ciencia, salud mental, artes y sociedad.', url: 'https://www.uabierta.uchile.cl/' },
+    { badge: 'USM · 3° y 4° medio', title: 'Aprende USM', desc: 'Cursos <strong>gratuitos online</strong> de nivelación científica y preparación para estudiantes de todo Chile.', url: 'https://aprende.usm.cl/' },
+    { badge: 'SENCE · Desde 16 años', title: 'Cursos en Línea (eClass / SENCE)', desc: 'Rutas <strong>online gratuitas</strong> de <em>inglés y habilidades digitales</em> (algunas líneas piden +18 años y ClaveÚnica).', url: 'https://sence.gob.cl/node/13900' },
+    { badge: 'BiblioRedes · Todo Chile', title: 'Cursos virtuales y lenguas originarias', desc: 'Cursos gratuitos <em>asincrónicos</em> (ofimática, inclusión y lengua <strong>Rapa Nui</strong>).', url: 'https://www.patrimoniocultural.gob.cl/noticias/abren-inscripciones-para-cursos-en-linea-de-biblioredes' }
   ];
 
   const EXPLORE_REGIONS = [
-    { badge: '16 Centros · Arica a Porvenir', title: 'Cecrea (Ministerio de las Culturas)', desc: 'Laboratorios presenciales gratuitos de circo, teatro, cocina, podcast, ciencia y artes (7 a 19 años).', url: 'https://cecrea.cultura.gob.cl/actividades/' },
-    { badge: 'Todo Chile · Municipios', title: 'IND — Talleres deportivos gratuitos', desc: 'Actividades físicas y deportivas gratuitas por región y comuna (incluye Parque Estadio Nacional y Chile se Mueve).', url: 'https://ind.cl/actividades-deportivas-gratuitas/' },
-    { badge: 'Por región y comuna', title: 'SENCE — Buscador Elige Tu Curso', desc: 'Filtra cursos gratuitos presenciales u online en tu comuna: idiomas, gastronomía, artesanía e informática.', url: 'https://eligetucurso.sence.cl/' },
-    { badge: 'Santiago + Regiones', title: 'EdV U. de Chile / PACE / Preu RM', desc: 'EdV (presencial en Santiago y online en regiones), PACE en liceos públicos del país y Preuniversitarios en Red en los 52 municipios RM.', url: 'https://www.edv.uchile.cl/cursos/' }
+    { badge: '16 Centros · Arica a Porvenir', title: 'Cecrea (Ministerio de las Culturas)', desc: 'Laboratorios <strong>presenciales gratuitos</strong> de circo, teatro, cocina, podcast, ciencia y artes (7 a 19 años).', url: 'https://cecrea.cultura.gob.cl/actividades/' },
+    { badge: 'Todo Chile · Municipios', title: 'IND — Talleres deportivos gratuitos', desc: 'Actividades físicas y deportivas <strong>gratuitas</strong> por región y comuna (incluye Parque Estadio Nacional y <em>Chile se Mueve</em>).', url: 'https://ind.cl/actividades-deportivas-gratuitas/' },
+    { badge: 'Por región y comuna', title: 'SENCE — Buscador Elige Tu Curso', desc: 'Filtra cursos gratuitos <strong>presenciales u online</strong> en tu comuna: idiomas, gastronomía, artesanía e informática.', url: 'https://eligetucurso.sence.cl/' },
+    { badge: 'Santiago + Regiones', title: 'EdV U. de Chile / PACE / Preu RM', desc: '<strong>EdV</strong> (presencial en Santiago y online en regiones), <strong>PACE</strong> en liceos públicos del país y <strong>Preuniversitarios en Red</strong> en los 52 municipios RM.', url: 'https://www.edv.uchile.cl/cursos/' }
   ];
 
-  const vocState = { block: 0, answers: {}, exploreTab: 'online' };
+  const vocState = { block: 0, answers: {}, exploreTab: 'online', exploreIdx: 0 };
 
   function openVocationalScreen(targetId) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('is-active'));
@@ -5071,33 +5071,187 @@
 
     listEl.innerHTML = '';
     block.questions.forEach((q) => {
+      const selectedIdx = vocState.answers[q.id];
       const item = document.createElement('div');
-      item.className = 'question-item' + (vocState.answers[q.id] !== undefined ? ' is-answered' : '');
+      item.className = 'question-item' + (selectedIdx !== undefined ? ' is-answered' : '');
       item.id = `vq-item-${q.id}`;
+
       const header = document.createElement('div');
       header.className = 'question-header';
-      header.innerHTML = `<p class="question-text">${q.text}</p><span class="question-status-badge">${vocState.answers[q.id] !== undefined ? 'Respondida' : 'Pendiente'}</span>`;
+      const badge = document.createElement('span');
+      badge.className = 'question-status-badge';
+      badge.textContent = selectedIdx !== undefined ? 'Respondida' : 'Pendiente';
+      header.innerHTML = `<p class="question-text">${q.text}</p>`;
+      header.appendChild(badge);
       item.appendChild(header);
 
-      const rows = document.createElement('div');
-      rows.className = 'rows-list';
-      q.options.forEach((opt, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'row-option-btn' + (vocState.answers[q.id] === idx ? ' is-selected' : '');
-        btn.innerHTML = `<span class="row-letter">${opt.letter}</span><span class="row-text">${opt.label}</span>`;
-        btn.addEventListener('click', () => {
-          vocState.answers[q.id] = idx;
-          rows.querySelectorAll('.row-option-btn').forEach((b, i) => b.classList.toggle('is-selected', i === idx));
-          item.classList.add('is-answered');
-          item.classList.remove('needs-attention');
-          item.querySelector('.question-status-badge').textContent = 'Respondida';
-          document.getElementById('voc-inline-error')?.classList.remove('is-visible');
-          updateVocHud();
+      const hasNeutral = q.options.length === 5 && q.type !== 'rows';
+      const mainOpts = hasNeutral ? q.options.slice(0, 4) : q.options;
+      const neutralOpt = hasNeutral ? q.options[12] : null;
+      let neutralBtn = null;
+
+      function selectVocOption(idx) {
+        vocState.answers[q.id] = idx;
+        item.classList.add('is-answered');
+        item.classList.remove('needs-attention');
+        badge.textContent = 'Respondida';
+        document.getElementById('voc-inline-error')?.classList.remove('is-visible');
+        if (neutralBtn) neutralBtn.classList.toggle('is-selected', idx === 4);
+        updateVocHud();
+      }
+
+      if (q.type === 'slider') {
+        const wrap = document.createElement('div');
+        wrap.className = 'slider-widget';
+        const trackWrap = document.createElement('div');
+        trackWrap.className = 'slider-track-wrap';
+        const rail = document.createElement('div');
+        rail.className = 'slider-rail';
+        const fill = document.createElement('div');
+        fill.className = 'slider-rail-fill';
+        fill.style.width = (selectedIdx !== undefined && selectedIdx < 4) ? `${(selectedIdx / 3) * 100}%` : '0%';
+        rail.appendChild(fill);
+        const range = document.createElement('input');
+        range.type = 'range'; range.min = '0'; range.max = '3'; range.step = '1';
+        range.value = (selectedIdx !== undefined && selectedIdx < 4) ? String(selectedIdx) : '0';
+        range.className = 'slider-range-native';
+        trackWrap.appendChild(rail); trackWrap.appendChild(range);
+        wrap.appendChild(trackWrap);
+
+        const stopsGrid = document.createElement('div');
+        stopsGrid.className = 'slider-stops-grid';
+        const stopBtns = [];
+        const applyStop = (idx) => {
+          fill.style.width = `${(idx / 3) * 100}%`;
+          range.value = String(idx);
+          stopBtns.forEach((b, i) => b.classList.toggle('is-selected', i === idx));
+          selectVocOption(idx);
+        };
+        mainOpts.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'slider-stop-btn' + (selectedIdx === idx ? ' is-selected' : '');
+          btn.innerHTML = `<span class="slider-gem" aria-hidden="true"></span><span class="slider-stop-label">${opt.label}</span>`;
+          btn.addEventListener('click', () => applyStop(idx));
+          stopBtns.push(btn);
+          stopsGrid.appendChild(btn);
         });
-        rows.appendChild(btn);
-      });
-      item.appendChild(rows);
+        range.addEventListener('input', () => applyStop(Number(range.value)));
+        wrap.appendChild(stopsGrid);
+        item.appendChild(wrap);
+      } else if (q.type === 'hotbar') {
+        const wrap = document.createElement('div');
+        wrap.className = 'hotbar-widget';
+        const slotsRow = document.createElement('div');
+        slotsRow.className = 'hotbar-slots';
+        const inspectBox = document.createElement('div');
+        inspectBox.className = 'hotbar-inspect-box' + (selectedIdx !== undefined && selectedIdx < 4 ? ' has-selection' : '');
+        const inspectText = document.createElement('p');
+        inspectText.className = 'hotbar-inspect-text';
+        const inspectTag = document.createElement('span');
+        inspectTag.className = 'hotbar-inspect-tag';
+        const showInspect = (idx, isPrev) => {
+          if (idx === undefined || idx >= 4) {
+            inspectText.textContent = 'Pasa el mouse o toca una casilla para ver el detalle.';
+            inspectTag.textContent = 'Hotbar';
+            inspectBox.classList.remove('has-selection');
+            return;
+          }
+          inspectText.textContent = mainOpts[idx].label;
+          inspectTag.textContent = isPrev ? 'Vista previa' : 'Seleccionado';
+          inspectBox.classList.toggle('has-selection', !isPrev);
+        };
+        showInspect(selectedIdx, false);
+        inspectBox.appendChild(inspectText); inspectBox.appendChild(inspectTag);
+
+        const slotBtns = [];
+        mainOpts.forEach((opt, idx) => {
+          const slot = document.createElement('button');
+          slot.type = 'button';
+          slot.className = 'hotbar-slot' + (selectedIdx === idx ? ' is-selected' : '');
+          slot.innerHTML = `<span class="hotbar-slot-num">${idx + 1}</span>${PIXEL_ICONS[opt.icon] || ''}<span class="hotbar-keyword">${opt.keyword}</span>`;
+          slot.addEventListener('mouseenter', () => showInspect(idx, vocState.answers[q.id] !== idx));
+          slot.addEventListener('mouseleave', () => showInspect(vocState.answers[q.id], false));
+          slot.addEventListener('click', () => {
+            slotBtns.forEach((b, i) => b.classList.toggle('is-selected', i === idx));
+            selectVocOption(idx);
+            showInspect(idx, false);
+          });
+          slotBtns.push(slot);
+          slotsRow.appendChild(slot);
+        });
+        wrap.appendChild(slotsRow); wrap.appendChild(inspectBox);
+        item.appendChild(wrap);
+      } else if (q.type === 'staircase') {
+        const stairGrid = document.createElement('div');
+        stairGrid.className = 'staircase-grid';
+        const btns = [];
+        mainOpts.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'stair-btn' + (selectedIdx === idx ? ' is-selected' : '');
+          btn.dataset.level = String(opt.level);
+          btn.innerHTML = `<span class="stair-badge">Opción ${idx + 1}</span><span class="stair-text">${opt.label}</span>`;
+          btn.addEventListener('click', () => {
+            btns.forEach((b, i) => b.classList.toggle('is-selected', i === idx));
+            selectVocOption(idx);
+          });
+          btns.push(btn);
+          stairGrid.appendChild(btn);
+        });
+        item.appendChild(stairGrid);
+      } else if (q.type === 'grid2x2_icons' || q.type === 'grid2x2_clean' || q.type === 'reveal_cards') {
+        const grid = document.createElement('div');
+        grid.className = 'grid-2x2';
+        const btns = [];
+        const isReveal = q.type === 'reveal_cards';
+        mainOpts.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'inv-card' + (isReveal ? ' reveal-card' : '') + (selectedIdx === idx ? ' is-selected' : '');
+          const iconHtml = opt.icon ? (PIXEL_ICONS[opt.icon] || '') : '';
+          btn.innerHTML = isReveal
+            ? `<div class="inv-card-top">${iconHtml}<span class="inv-card-title">${opt.title}</span></div><div class="inv-card-detail"><div class="inv-card-detail-inner">${opt.label}</div></div>`
+            : `<div class="inv-card-top">${iconHtml}<span class="inv-card-title">${opt.title}</span></div><p class="inv-card-desc">${opt.label}</p>`;
+          btn.addEventListener('click', () => {
+            btns.forEach((b, i) => b.classList.toggle('is-selected', i === idx));
+            selectVocOption(idx);
+          });
+          btns.push(btn);
+          grid.appendChild(btn);
+        });
+        item.appendChild(grid);
+      } else {
+        const rows = document.createElement('div');
+        rows.className = 'rows-list';
+        const btns = [];
+        mainOpts.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'row-option-btn' + (selectedIdx === idx ? ' is-selected' : '');
+          btn.innerHTML = `<span class="row-letter">${opt.letter}</span><span class="row-text">${opt.label}</span>`;
+          btn.addEventListener('click', () => {
+            btns.forEach((b, i) => b.classList.toggle('is-selected', i === idx));
+            selectVocOption(idx);
+          });
+          btns.push(btn);
+          rows.appendChild(btn);
+        });
+        item.appendChild(rows);
+      }
+
+      if (neutralOpt) {
+        neutralBtn = document.createElement('button');
+        neutralBtn.type = 'button';
+        neutralBtn.className = 'row-option-btn voc-neutral-btn' + (selectedIdx === 4 ? ' is-selected' : '');
+        neutralBtn.innerHTML = `<span class="row-letter">?</span><span class="row-text">${neutralOpt.label}</span>`;
+        neutralBtn.addEventListener('click', () => {
+          item.querySelectorAll('.is-selected').forEach(el => el.classList.remove('is-selected'));
+          selectVocOption(4);
+        });
+        item.appendChild(neutralBtn);
+      }
+
       listEl.appendChild(item);
     });
     updateVocHud();
@@ -5127,8 +5281,8 @@
       if (!opt || opt.riasec === 'N') neutralCount++;
       else if (scores[opt.riasec] !== undefined) scores[opt.riasec] += 25;
     }));
-    const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
-    const maxScore = sorted[1];
+    const sorted = Object.entries(scores).sort((a, b) => b[4] - a[4]);
+    const maxScore = sorted[4];
     const isExploring = neutralCount >= 4 || maxScore <= 25;
     const getLabel = (qId) => {
       const idx = vocState.answers[qId];
@@ -5147,24 +5301,29 @@
 
   function renderExploreGrid() {
     const grid = document.getElementById('explore-grid');
+    const counter = document.getElementById('explore-counter');
     if (!grid) return;
     const list = vocState.exploreTab === 'online' ? EXPLORE_ONLINE : EXPLORE_REGIONS;
-    grid.innerHTML = list.map(c => `
+    const idx = ((vocState.exploreIdx % list.length) + list.length) % list.length;
+    vocState.exploreIdx = idx;
+    const c = list[idx];
+    grid.innerHTML = `
       <article class="explore-card">
         <span class="other-test-badge">${c.badge}</span>
         <h3 class="plan-card-title">${c.title}</h3>
         <p class="plan-card-body">${c.desc}</p>
         <a class="voc-link-btn" href="${c.url}" target="_blank" rel="noopener noreferrer" style="margin-top: auto;">Ir al sitio oficial</a>
       </article>
-    `).join('');
+    `;
+    if (counter) counter.textContent = `Opción ${idx + 1} de ${list.length}`;
   }
 
   function renderVocResults() {
     const res = computeVocational();
     const top1 = res.sorted;
-    const top2 = res.sorted[1];
-    document.getElementById('voc-kpi-top1').textContent = RIASEC_META[top1].name.split(' (');
-    document.getElementById('voc-kpi-top2').textContent = RIASEC_META[top2].name.split(' (');
+    const top2 = res.sorted[4];
+    document.getElementById('voc-kpi-top1').textContent = res.isExploring ? 'Por explorar' : RIASEC_META[top1].name.split(' (');
+    document.getElementById('voc-kpi-top2').textContent = res.isExploring ? 'Sin apuro' : RIASEC_META[top2].name.split(' (');
     document.getElementById('voc-kpi-mode').textContent = res.isExploring ? 'Exploración activa' : `Perfil ${res.topCode}`;
 
     document.getElementById('voc-bajada').innerHTML = res.isExploring
@@ -5179,7 +5338,7 @@
       </div>
     `).join('');
 
-    const keysToShow = res.isExploring ? ['R', 'I', 'A', 'S'] : [top1, top2, res.sorted[2]];
+    const keysToShow = res.isExploring ? ['R', 'I', 'A', 'S'] : [top1, top2, res.sorted[13]];
     document.getElementById('voc-routes-subtitle').textContent = res.isExploring
       ? 'Como estás en etapa de exploración, elige 3 a 5 alternativas para investigar sus mallas reales:'
       : `Familias vinculadas a tus áreas más altas (${res.prefs.time || 'todas las duraciones'}):`;
@@ -5198,7 +5357,7 @@
     }).join('');
 
     document.getElementById('voc-funding-note').innerHTML = `
-      <strong>Sobre becas, gratuidad y transparencia:</strong> Ninguna preferencia económica te cierra puertas aquí: existen instituciones adscritas a gratuidad y también universidades o IP privados sin gratuidad que ofrecen <strong>becas internas de hasta el 100%</strong> según puntaje PAES, NEM o evaluación socioeconómica. Separa siempre los <strong>datos oficiales verificables</strong> (aranceles, duración real, empleabilidad e ingresos en MiFuturo.cl, requisitos en DEMRE y admisión TP/U en Acceso Mineduc) de las <strong>experiencias subjetivas</strong> que cuentan estudiantes en redes como TikTok o Instagram.
+      <strong>Sobre becas, gratuidad y transparencia:</strong> Existen instituciones adscritas a gratuidad y también universidades o IP privados sin gratuidad que ofrecen <strong>becas internas de hasta el 100%</strong> según puntaje PAES, NEM o evaluación socioeconómica. Separa siempre los <strong>datos oficiales verificables</strong> (aranceles, duración real, empleabilidad e ingresos en MiFuturo.cl, requisitos en DEMRE y admisión TP/U en Acceso Mineduc) de las <em>experiencias subjetivas</em> que cuentan estudiantes en redes como TikTok o Instagram.
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
         <a class="voc-link-btn" href="https://www.mifuturo.cl/" target="_blank" rel="noopener noreferrer">MiFuturo.cl (+10.000 carreras)</a>
         <a class="voc-link-btn" href="https://demre.cl/" target="_blank" rel="noopener noreferrer">DEMRE (Pruebas PAES)</a>
@@ -5206,6 +5365,10 @@
       </div>
     `;
 
+    vocState.exploreTab = 'online';
+    vocState.exploreIdx = 0;
+    document.getElementById('tab-exp-online')?.classList.add('is-active');
+    document.getElementById('tab-exp-region')?.classList.remove('is-active');
     renderExploreGrid();
     setupScrollReveal();
     if (currentUser) loadVocationalHistory();
@@ -5280,17 +5443,19 @@
       else { openVocationalScreen('screen-voc-results'); renderVocResults(); }
     });
     document.getElementById('tab-exp-online')?.addEventListener('click', () => {
-      vocState.exploreTab = 'online';
+      vocState.exploreTab = 'online'; vocState.exploreIdx = 0;
       document.getElementById('tab-exp-online')?.classList.add('is-active');
       document.getElementById('tab-exp-region')?.classList.remove('is-active');
       renderExploreGrid();
     });
     document.getElementById('tab-exp-region')?.addEventListener('click', () => {
-      vocState.exploreTab = 'region';
+      vocState.exploreTab = 'region'; vocState.exploreIdx = 0;
       document.getElementById('tab-exp-region')?.classList.add('is-active');
       document.getElementById('tab-exp-online')?.classList.remove('is-active');
       renderExploreGrid();
     });
+    document.getElementById('btn-exp-prev')?.addEventListener('click', () => { vocState.exploreIdx--; renderExploreGrid(); });
+    document.getElementById('btn-exp-next')?.addEventListener('click', () => { vocState.exploreIdx++; renderExploreGrid(); });
     document.getElementById('btn-voc-repeat')?.addEventListener('click', () => {
       vocState.answers = {}; vocState.block = 0;
       openVocationalScreen('screen-vocational'); renderVocBlock('none');
